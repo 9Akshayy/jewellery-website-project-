@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: niara-jewels-store
+    runtime: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
