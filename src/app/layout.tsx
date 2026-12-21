@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Niara Jewels",
   },
   description:
-    "Niara Jewels — Grace Reimagined. Discover 44 handcrafted fine jewelry designs in 18k gold vermeil and IGI-certified lab-grown diamonds.",
+    "Niara Jewels — Grace Reimagined. Discover fine 18k gold vermeil jewelry across Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, Shop for Her, Shop for Him, and Gifts Under ₹2,000.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

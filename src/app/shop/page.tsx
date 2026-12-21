@@ -1,13 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import ShopView from "../../components/storefront/ShopView";
-import { fetchCategories, fetchProducts } from "../../wix/storefront/catalog";
+import { getFilteredCategories } from "../../lib/curated-collections";
+import { fetchProducts } from "../../wix/storefront/catalog";
 import type { Category, ProductSummary } from "../../wix/storefront/types";
 
 export const metadata: Metadata = {
   title: "Shop All Jewelry",
   description:
-    "Browse all 44 Niara Jewels designs — Earrings, Necklaces, Rings, Bracelets, Anklets, Lab-Grown Diamonds, Bestsellers, and Gifts Under ₹2,000.",
+    "Browse Niara Jewels fine jewelry — Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, HIM Collection, and Gifts Under ₹2,000.",
 };
 
 async function ShopLoader() {
@@ -16,7 +17,7 @@ async function ShopLoader() {
   try {
     [products, categories] = await Promise.all([
       fetchProducts({ limit: 24 }),
-      fetchCategories(),
+      getFilteredCategories(),
     ]);
   } catch {
     // Guarded: ShopView renders retry / empty state cleanly
@@ -38,7 +39,8 @@ export default function ShopPage() {
           All Fine Jewelry
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Explore 44 sculptural 18k gold vermeil and IGI-certified lab-grown diamond designs.
+          Explore sculptural 18k gold vermeil designs across Earrings, Necklaces, Rings,
+          Bracelets, Mini Mangalsutras, and our HIM collection.
         </p>
       </div>
 

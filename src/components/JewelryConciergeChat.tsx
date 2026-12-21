@@ -20,17 +20,18 @@ interface ChatMessage {
 
 const QUICK_PROMPTS = [
   "Gifts under ₹2,000",
-  "IGI Lab-Grown Diamonds",
+  "Mini Mangalsutras",
+  "Shop for Him",
   "Bestselling Earrings",
-  "Gold Rings & Sizing",
 ];
 
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: "Welcome to Niara Jewels. Ask me for gift ideas under ₹2,000, IGI-certified lab-grown diamonds, ring sizing, or specific silhouettes.",
+  text: "Welcome to Niara Jewels. Ask me about Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, our HIM collection, or Gifts Under ₹2,000.",
   links: [
-    { label: "Shop All 44 Designs", href: "/shop" },
+    { label: "Shop for Her", href: "/category/her" },
+    { label: "Shop for Him", href: "/category/him" },
     {
       label: "Gifts Under ₹2,000",
       href: `/category/${encodeURIComponent("gifts-under-₹2000")}`,
@@ -48,6 +49,7 @@ export default function JewelryConciergeChat() {
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollEndRef = useRef<HTMLDivElement>(null);
+  const seqRef = useRef(0);
 
   useEffect(() => {
     if (!open) return;
@@ -78,7 +80,7 @@ export default function JewelryConciergeChat() {
     setError(null);
     setInput("");
     const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${++seqRef.current}`,
       role: "user",
       text,
     };
@@ -101,7 +103,7 @@ export default function JewelryConciergeChat() {
         throw new Error(data.error || "Unable to reach concierge right now.");
       }
       const assistantMsg: ChatMessage = {
-        id: `bot-${Date.now()}`,
+        id: `bot-${++seqRef.current}`,
         role: "assistant",
         text: data.reply || "Here are curated selections from Niara Jewels:",
         products: data.products ?? [],
@@ -279,7 +281,7 @@ export default function JewelryConciergeChat() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about rings, gifts, diamonds…"
+              placeholder="Ask about rings, HIM, mini mangalsutras…"
               aria-label="Message Niara Concierge"
               disabled={sending}
               className="min-w-0 flex-1 border border-border bg-secondary/35 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-[var(--color-gold)] focus:outline-none"

@@ -19,22 +19,29 @@ export default function BrandLogo({
         }`}
       />
       <span className="flex flex-col leading-none whitespace-nowrap">
+        <span className="flex items-baseline gap-1.5">
+          <span
+            className={`font-display font-medium tracking-[0.18em] uppercase ${
+              compact ? "text-lg" : "text-xl xl:text-[1.4rem]"
+            }`}
+          >
+            Niara
+          </span>
+          <span
+            className={`font-sans font-medium tracking-[0.26em] text-foreground/70 uppercase ${
+              compact ? "text-[10px]" : "text-[11px] xl:text-xs"
+            }`}
+          >
+            Jewels
+          </span>
+        </span>
         <span
-          className={`font-display font-medium tracking-[0.18em] uppercase ${
-            compact ? "text-lg" : "text-xl xl:text-[1.4rem]"
+          className={`mt-1 text-[8px] font-normal tracking-[0.22em] text-muted-foreground/85 ${
+            showTagline ? "italic" : "uppercase"
           }`}
         >
-          Niara Jewels
+          Grace Reimagined
         </span>
-        {showTagline ? (
-          <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-muted-foreground italic">
-            Grace Reimagined
-          </span>
-        ) : (
-          <span className="mt-1 text-[9px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            Grace Reimagined
-          </span>
-        )}
       </span>
     </span>
   );

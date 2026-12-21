@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
-/* ─── FINE JEWELRY LUXURY DESIGN SYSTEM ───────────────────────────────────────────────────
+/* ─── NIARA JEWELS LUXURY DESIGN SYSTEM ────────────────────────────────────────────────────
    Shared @theme tokens consumed by both shipped Wix Storefront components and custom pages.
-   Palette: Honed Ivory (#FBF9F5), Obsidian Espresso (#171412), Warm Travertine (#F3EFE7),
-   Champagne Gold Accent (#9A742E), Sandstone Hairline (#E4DCCE), Crimson Error (#B91C1C). */
+   Bright, luminous ivory surface with crisp obsidian contrast and warm champagne gold. */
 @theme {
-  --color-background: hsl(40 38% 97.5%);
-  --color-foreground: hsl(24 14% 10%);
-  --color-primary: hsl(24 14% 10%);
-  --color-primary-foreground: hsl(40 38% 97.5%);
-  --color-secondary: hsl(37 26% 93%);
-  --color-secondary-foreground: hsl(24 14% 10%);
-  --color-muted-foreground: hsl(28 9% 40%);
-  --color-border: hsl(36 22% 86%);
+  --color-background: hsl(42 42% 99%);
+  --color-foreground: hsl(24 14% 11%);
+  --color-primary: hsl(24 14% 12%);
+  --color-primary-foreground: hsl(42 42% 99%);
+  --color-secondary: hsl(38 28% 95.5%);
+  --color-secondary-foreground: hsl(24 14% 11%);
+  --color-muted-foreground: hsl(28 9% 38%);
+  --color-border: hsl(36 22% 89%);
   --color-destructive: hsl(0 72% 42%);
-  --color-gold: hsl(38 54% 40%);
-  --color-gold-soft: hsl(40 46% 88%);
-  --color-obsidian: hsl(24 16% 8%);
+  --color-gold: hsl(38 56% 42%);
+  --color-gold-soft: hsl(40 50% 91%);
+  --color-obsidian: hsl(24 15% 11%);
 
   --radius-lg: 10px;
   --radius-md: 4px;
@@ -43,7 +42,7 @@
   }
 
   ::selection {
-    background-color: hsl(38 54% 40% / 0.22);
+    background-color: hsl(38 56% 42% / 0.22);
     color: var(--color-foreground);
   }
 }
@@ -76,21 +75,11 @@
   }
 }
 
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 .animate-gold-shimmer {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(196, 154, 72, 0.14) 50%,
+    rgba(212, 175, 55, 0.16) 50%,
     transparent 100%
   );
   background-size: 200% 100%;

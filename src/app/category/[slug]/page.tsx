@@ -3,6 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ShopView from "../../../components/storefront/ShopView";
+import SubcategoryGrid from "../../../components/SubcategoryGrid";
+import {
+  HER_SUBCATEGORIES,
+  HIM_SUBCATEGORIES,
+  REMOVED_CATEGORY_SLUGS,
+  VIRTUAL_COLLECTIONS,
+} from "../../../lib/curated-collections";
 import { imgAttrs } from "../../../wix/media";
 import {
   fetchCategories,
@@ -17,8 +24,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const decoded = decodeURIComponent(slug);
-  const category = await fetchCategoryBySlug(decoded).catch(() => null);
+  const decoded = decodeURIComponent(slug).toLowerCase();
+  if (REMOVED_CATEGORY_SLUGS.has(decoded)) {
+    return { title: "Category Not Found" };
+  }
+  const virtual = VIRTUAL_COLLECTIONS[decoded];
+  if (virtual) {
+    return { title: virtual.name, description: virtual.description };
+  }
+  const category = await fetchCategoryBySlug(decodeURIComponent(slug)).catch(() => null);
   if (!category) {
     return { title: "Category Not Found" };
   }
@@ -32,25 +46,44 @@ export async function generateMetadata({
 
 async function CategoryLoader({ slug }: { slug: string }) {
   const decoded = decodeURIComponent(slug);
+  const key = decoded.toLowerCase();
+
+  if (REMOVED_CATEGORY_SLUGS.has(key)) {
+    notFound();
+  }
+
   let category: Category | null = null;
   let products: ProductSummary[] = [];
   let categories: Category[] = [];
 
   try {
+    categories = await fetchCategories();
     category = await fetchCategoryBySlug(decoded);
     if (category) {
-      [products, categories] = await Promise.all([
-        fetchProductsByCategory(category.id, { limit: 24 }),
-        fetchCategories(),
-      ]);
+      products = await fetchProductsByCategory(category.id, { limit: 24 });
     }
   } catch {
     category = null;
   }
 
-  if (!category) {
+  const virtual = !category ? VIRTUAL_COLLECTIONS[key] : undefined;
+
+  if (!category && !virtual) {
     notFound();
   }
+
+  if (virtual) {
+    products = await virtual.matchProducts(categories).catch(() => []);
+  }
+
+  const displayTitle = category ? category.name : virtual!.name;
+  const displayDesc = category ? category.description : virtual!.description;
+  const displayImage = category ? category.imageUrl : virtual!.imageUrl;
+  const displayEyebrow = virtual ? virtual.eyebrow : "Curated Category";
+  const crumbs = category ? category.breadcrumbs : virtual!.breadcrumbs ?? [];
+  const isHimSection = key === "him" || key.startsWith("him-");
+  const isHerSection = key === "her";
+  const isComingSoon = key === "mini-mangalsutras";
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:py-10">
@@ -58,7 +91,7 @@ async function CategoryLoader({ slug }: { slug: string }) {
         <Link href="/" className="hover:text-foreground">Home</Link>
         <span aria-hidden="true">/</span>
         <Link href="/shop" className="hover:text-foreground">Shop</Link>
-        {category.breadcrumbs.map((b) => (
+        {crumbs.map((b) => (
           <span key={b.id} className="inline-flex items-center gap-2">
             <span aria-hidden="true">/</span>
             <Link href={`/category/${encodeURIComponent(b.slug)}`} className="hover:text-foreground">
@@ -67,36 +100,69 @@ async function CategoryLoader({ slug }: { slug: string }) {
           </span>
         ))}
         <span aria-hidden="true">/</span>
-        <span className="text-foreground">{category.name}</span>
+        <span className="text-foreground">{displayTitle}</span>
       </nav>
 
-      <div className="mb-8 grid items-center gap-6 border border-border/75 bg-secondary/50 p-6 sm:p-8 md:grid-cols-12">
+      <div className="mb-8 grid items-center gap-6 border border-border/80 bg-secondary/55 p-6 sm:p-8 md:grid-cols-12">
         <div className="space-y-2 md:col-span-8">
-          <p className="eyebrow">Curated Category</p>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <p className="eyebrow">{displayEyebrow}</p>
+            {isComingSoon && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/60 bg-background px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-gold)] uppercase">
+                Coming Soon
+              </span>
+            )}
+          </div>
           <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
-            {category.name}
+            {displayTitle}
           </h1>
-          {category.description && (
+          {displayDesc && (
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {category.description}
+              {displayDesc}
             </p>
           )}
         </div>
-        {category.imageUrl && (
+        {displayImage && (
           <div className="hidden overflow-hidden border border-border md:col-span-4 md:block">
-            <img
-              {...imgAttrs(category.imageUrl, "320px")}
-              alt={category.name}
-              className="aspect-[16/9] w-full object-cover"
-            />
+            {displayImage.startsWith("/") ? (
+              <img
+                src={displayImage}
+                alt={displayTitle}
+                className="aspect-[16/9] w-full object-cover"
+              />
+            ) : (
+              <img
+                {...imgAttrs(displayImage, "320px")}
+                alt={displayTitle}
+                className="aspect-[16/9] w-full object-cover"
+              />
+            )}
           </div>
         )}
       </div>
 
+      {isHerSection && (
+        <SubcategoryGrid
+          items={HER_SUBCATEGORIES}
+          eyebrowPrefix="HER "
+          variant="compact"
+        />
+      )}
+
+      {isHimSection && (
+        <SubcategoryGrid
+          items={HIM_SUBCATEGORIES}
+          eyebrowPrefix="HIM "
+          activeSlug={key}
+          variant="compact"
+        />
+      )}
+
       <ShopView
         initialProducts={products.length ? products : undefined}
         initialCategories={categories.length ? categories : undefined}
-        initialCategoryId={category.id}
+        initialCategoryId={category ? category.id : undefined}
+        activeVirtualSlug={virtual ? virtual.slug : undefined}
       />
     </div>
   );
