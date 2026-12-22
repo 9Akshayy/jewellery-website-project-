@@ -15,45 +15,94 @@
 // d.pricePerUnit beside this (the range until every option is picked, then the variant's price).
 import { useState } from "react";
 import { ONE_TIME_PLAN, type UseProductDetail } from "../../hooks/storefront/useProductDetail";
+import { goToCheckout, setCartOpen } from "../../wix/storefront/cart-store";
 
 export default function OptionPicker({
   detail: d,
   showQuantity = false,
+  enableBuyNow = false,
+  onOpenSizeGuide,
   onAdded,
 }: {
   detail: UseProductDetail;
   /** The PDP shows a quantity stepper; a tile picker adds one. */
   showQuantity?: boolean;
+  /** The PDP shows a direct Buy Now button alongside Add to Cart. */
+  enableBuyNow?: boolean;
+  /** Opens the interactive size guide modal beside size choices. */
+  onOpenSizeGuide?: () => void;
   /** Called after a successful add (a tile picker closes itself here). */
   onAdded?: () => void;
 }) {
+  const [addedConfirm, setAddedConfirm] = useState(false);
+  const [buyingNow, setBuyingNow] = useState(false);
+  const [buyNowError, setBuyNowError] = useState<string | null>(null);
+
   if (!d.product) return null;
   const legend = "mb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground";
+
+  const handleAdd = async () => {
+    setAddedConfirm(false);
+    setBuyNowError(null);
+    await d.add();
+    setAddedConfirm(true);
+    onAdded?.();
+  };
+
+  const handleBuyNow = async () => {
+    setAddedConfirm(false);
+    setBuyNowError(null);
+    setBuyingNow(true);
+    try {
+      await d.add();
+      await goToCheckout();
+    } catch (e) {
+      setBuyNowError(e instanceof Error ? e.message : "Unable to start instant checkout. Please open your cart to continue.");
+      setBuyingNow(false);
+    }
+  };
+
   return (
     <div className="flex flex-col gap-3">
-      {d.optionGroups.map((g) => (
-        <fieldset key={g.id}>
-          <legend className={legend}>{g.name}</legend>
-          <div className="flex flex-wrap gap-1.5">
-            {g.choices.map((c) => {
-              // unavailable = sold out with the other picks, or no variant has this combination
-              const unavailable = !c.inStock || !c.exists;
-              return g.isColor && c.colorCode ? (
-                <button key={c.choiceId} type="button" aria-label={c.name} title={unavailable ? `${c.name} (unavailable)` : c.name} aria-pressed={c.selected}
-                  disabled={unavailable} onClick={() => d.selectOption(g.id, c.choiceId)}
-                  className={`h-8 w-8 rounded-full border-2 disabled:opacity-30 ${c.selected ? "border-foreground" : "border-border"}`}
-                  style={{ backgroundColor: c.colorCode }} />
-              ) : (
-                <button key={c.choiceId} type="button" aria-pressed={c.selected} disabled={unavailable}
-                  onClick={() => d.selectOption(g.id, c.choiceId)}
-                  className={`rounded-control border px-3 py-1 text-sm disabled:line-through disabled:opacity-40 ${c.selected ? "border-foreground bg-foreground text-background" : "border-border"}`}>
-                  {c.name}
+      {d.optionGroups.map((g) => {
+        const isSizeGroup = /\b(size|length|ring|wrist)\b/i.test(g.name);
+        return (
+          <fieldset key={g.id}>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <legend className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                {g.name}
+              </legend>
+              {isSizeGroup && onOpenSizeGuide && (
+                <button
+                  type="button"
+                  onClick={onOpenSizeGuide}
+                  className="text-[11px] font-semibold tracking-[0.08em] text-[var(--color-gold)] uppercase underline-offset-4 hover:underline"
+                >
+                  Interactive Size Guide →
                 </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      ))}
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {g.choices.map((c) => {
+                // unavailable = sold out with the other picks, or no variant has this combination
+                const unavailable = !c.inStock || !c.exists;
+                return g.isColor && c.colorCode ? (
+                  <button key={c.choiceId} type="button" aria-label={c.name} title={unavailable ? `${c.name} (unavailable)` : c.name} aria-pressed={c.selected}
+                    disabled={unavailable} onClick={() => d.selectOption(g.id, c.choiceId)}
+                    className={`h-8 w-8 rounded-full border-2 disabled:opacity-30 ${c.selected ? "border-foreground" : "border-border"}`}
+                    style={{ backgroundColor: c.colorCode }} />
+                ) : (
+                  <button key={c.choiceId} type="button" aria-pressed={c.selected} disabled={unavailable}
+                    onClick={() => d.selectOption(g.id, c.choiceId)}
+                    className={`rounded-control border px-3 py-1 text-sm disabled:line-through disabled:opacity-40 ${c.selected ? "border-foreground bg-foreground text-background" : "border-border"}`}>
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        );
+      })}
       {d.product.modifiers.filter((m) => m.type === "choices").map((m) => (
         <fieldset key={m.key}>
           <legend className={legend}>
@@ -113,32 +162,61 @@ export default function OptionPicker({
           </div>
         </fieldset>
       )}
-      <div className="flex items-stretch gap-2">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
         {showQuantity && (
-          <div className="flex items-center rounded-control border border-border">
+          <div className="flex items-center justify-between rounded-control border border-border sm:justify-start">
             <button type="button" aria-label="Decrease quantity" disabled={d.quantity <= 1} onClick={() => d.setQuantity(d.quantity - 1)}
-              className="px-3 py-2 text-sm disabled:opacity-40">−</button>
-            <span className="min-w-6 text-center text-sm tabular-nums">{d.quantity}</span>
+              className="px-3.5 py-2.5 text-sm disabled:opacity-40">−</button>
+            <span className="min-w-8 text-center text-sm font-medium tabular-nums">{d.quantity}</span>
             <button type="button" aria-label="Increase quantity" disabled={d.quantity >= d.maxQuantity} onClick={() => d.setQuantity(d.quantity + 1)}
-              className="px-3 py-2 text-sm disabled:opacity-40">+</button>
+              className="px-3.5 py-2.5 text-sm disabled:opacity-40">+</button>
           </div>
         )}
         <button
           type="button"
-          disabled={!d.canAdd || d.adding}
-          onClick={() => d.add().then(() => onAdded?.()).catch(() => {})}
-          className="flex-1 rounded-control bg-primary py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          disabled={!d.canAdd || d.adding || buyingNow}
+          onClick={() => handleAdd().catch(() => {})}
+          className="flex-1 rounded-control bg-primary px-5 py-3 text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase transition-opacity hover:opacity-90 disabled:opacity-50"
         >
-          {d.adding ? "Adding…" : d.isPreorder ? "Pre-order" : "Add to cart"}
+          {d.adding ? "Adding…" : d.isPreorder ? "Pre-order" : "Add to Cart"}
         </button>
+        {enableBuyNow && (
+          <button
+            type="button"
+            disabled={!d.canAdd || d.adding || buyingNow}
+            onClick={() => handleBuyNow().catch(() => {})}
+            className="flex-1 rounded-control border border-[var(--color-gold)] bg-[var(--color-gold-soft)]/70 px-5 py-3 text-xs font-semibold tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-[var(--color-gold)] hover:text-white disabled:opacity-50"
+          >
+            {buyingNow ? "Redirecting…" : "Buy Now"}
+          </button>
+        )}
       </div>
+
+      {addedConfirm && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 border border-emerald-600/35 bg-emerald-50/80 px-3.5 py-2.5 text-xs text-emerald-950"
+        >
+          <span className="font-medium">
+            ✓ Added {d.quantity} × {d.product.name} to your shopping bag.
+          </span>
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            className="font-semibold underline underline-offset-4 hover:text-emerald-800"
+          >
+            View Bag &amp; Checkout →
+          </button>
+        </div>
+      )}
+
       {d.remaining !== null && d.remaining > 0 && d.remaining <= 10 && d.canAdd && !d.isPreorder && (
         <p className="text-xs text-muted-foreground">Only {d.remaining} left in stock</p>
       )}
       {d.isPreorder && d.preorderMessage && <p className="text-xs text-muted-foreground">{d.preorderMessage}</p>}
       {d.blockedReason && !d.canAdd && <p className="text-xs text-muted-foreground">{d.blockedReason}</p>}
       {d.canNotify && <NotifyMe detail={d} />}
-      {d.error && <p className="text-xs text-destructive">{d.error}</p>}
+      {(d.error || buyNowError) && <p className="text-xs text-destructive">{d.error || buyNowError}</p>}
     </div>
   );
 }

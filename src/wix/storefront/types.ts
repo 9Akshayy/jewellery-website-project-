@@ -171,6 +171,12 @@ export interface Breadcrumb {
   slug: string;
 }
 
+export interface ProductVideo {
+  url: string;
+  posterUrl: string | null;
+  title: string | null;
+}
+
 /** A product as the detail page needs it. */
 export interface ProductDetail extends ProductSummary {
   /** Product description as an HTML string — render with innerHTML, not as text. */
@@ -179,6 +185,12 @@ export interface ProductDetail extends ProductSummary {
   infoSections: { title: string; html: string }[];
   /** Every gallery image as a resolved https URL, main image first, de-duplicated. */
   gallery: string[];
+  /** Optional product videos uploaded in Wix Media Gallery. */
+  videos: ProductVideo[];
+  /** Merchant weight from physicalProperties (kg or store weight unit), null when unset. */
+  weight: number | null;
+  /** Primary or first variant SKU when present. */
+  sku: string | null;
   /** Path to the product's main category, top-level first ("Clothing" > "T-Shirts"); [] when it has no main category. */
   breadcrumbs: Breadcrumb[];
   /** Ids of the categories the product is directly assigned to. */

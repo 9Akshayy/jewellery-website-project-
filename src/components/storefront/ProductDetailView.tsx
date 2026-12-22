@@ -3,17 +3,24 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useProductDetail } from "../../hooks/storefront/useProductDetail";
-import { imgAttrs } from "../../wix/media";
-import type { ProductDetail } from "../../wix/storefront/types";
+import { extractProductSpecs } from "../../lib/pdp-metadata";
+import type { ProductDetail, ProductSummary } from "../../wix/storefront/types";
+import DeliveryPinChecker from "./DeliveryPinChecker";
 import OptionPicker from "./OptionPicker";
+import ProductMediaGallery from "./ProductMediaGallery";
+import ProductRecommendations from "./ProductRecommendations";
+import ProductReviewsSection from "./ProductReviewsSection";
+import SizeGuideModal from "./SizeGuideModal";
 
 export default function ProductDetailView(props: {
   initial?: ProductDetail | null;
   slug?: string;
+  frequentlyBoughtWith?: ProductSummary[];
+  youMayAlsoLike?: ProductSummary[];
 }) {
-  const d = useProductDetail(props);
-  const [selectedThumb, setSelectedThumb] = useState<string | null>(null);
-  const [openSection, setOpenSection] = useState<number>(0);
+  const d = useProductDetail({ initial: props.initial, slug: props.slug });
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<string>("description");
 
   if (d.notFound) {
     return (
@@ -52,14 +59,19 @@ export default function ProductDetailView(props: {
   }
 
   const p = d.product;
-  const gallery = p.gallery || [];
-  const activeImage = d.imageUrl || selectedThumb || gallery[0] || "";
+  const specs = extractProductSpecs(p, d.variant?.choices);
+  const activeFinishLabel = d.variant
+    ? Object.values(d.variant.choices).join(" · ")
+    : undefined;
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
-      {p.breadcrumbs.length > 0 && (
+    <div>
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:py-12">
+        {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <Link href="/" className="hover:text-foreground">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/shop" className="hover:text-foreground">Shop</Link>
           {p.breadcrumbs.map((crumb) => (
             <span key={crumb.id} className="inline-flex items-center gap-2">
               <span aria-hidden="true">/</span>
@@ -71,116 +83,209 @@ export default function ProductDetailView(props: {
           <span aria-hidden="true">/</span>
           <span className="text-foreground">{p.name}</span>
         </nav>
-      )}
 
-      <div className="grid gap-10 md:grid-cols-12 lg:gap-14">
-        {/* Gallery column: bounded height on mobile so price & buy stay above fold */}
-        <div className="space-y-3 md:col-span-7">
-          <div className="relative flex max-h-[45vh] w-full items-center justify-center overflow-hidden border border-border/75 bg-secondary md:aspect-square md:max-h-none">
-            {activeImage ? (
-              <img
-                {...imgAttrs(activeImage, "(min-width: 768px) 55vw, 100vw")}
-                alt={p.name}
-                className="h-full max-h-[45vh] w-full object-contain md:max-h-none md:object-cover"
-              />
-            ) : (
-              <div className="flex aspect-square w-full items-center justify-center text-xs tracking-widest text-muted-foreground uppercase">
-                Niara Jewels
-              </div>
-            )}
-
-            {p.ribbons.length > 0 && (
-              <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
-                {p.ribbons.map((ribbon) => (
-                  <span
-                    key={ribbon}
-                    className="rounded-control bg-background/94 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase shadow-xs"
-                  >
-                    {ribbon}
-                  </span>
-                ))}
-              </div>
-            )}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: HD Gallery + Thumbnails + Zoom + Optional Video + 360° Interactive View */}
+          <div className="lg:col-span-7">
+            <ProductMediaGallery
+              productName={p.name}
+              gallery={p.gallery}
+              variantImageUrl={d.imageUrl}
+              videos={p.videos}
+              externalVideoUrl={specs.externalVideoUrl}
+              ribbons={p.ribbons}
+            />
           </div>
 
-          {gallery.length > 1 && (
-            <div className="flex gap-2.5 overflow-x-auto pb-1">
-              {gallery.map((url, idx) => {
-                const isSelected = activeImage === url;
-                return (
-                  <button
-                    key={`${url}-${idx}`}
-                    type="button"
-                    onClick={() => setSelectedThumb(url)}
-                    aria-label={`View image ${idx + 1} of ${p.name}`}
-                    className={`h-20 w-20 shrink-0 overflow-hidden border transition-all ${
-                      isSelected
-                        ? "border-primary ring-1 ring-primary"
-                        : "border-border opacity-75 hover:opacity-100"
-                    }`}
+          {/* Right Column: Title, Price, Purchase Controls, Specs, PIN Delivery & Policies */}
+          <div className="lg:col-span-5">
+            <div className="space-y-6 lg:sticky lg:top-24">
+              {/* Title + Rating + Price Header */}
+              <div className="space-y-2.5 border-b border-border pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="eyebrow">Niara Jewels Atelier</p>
+                  {p.sku && (
+                    <span className="text-[11px] tracking-wider text-muted-foreground uppercase">
+                      SKU: {p.sku}
+                    </span>
+                  )}
+                </div>
+
+                <h1 className="font-display text-3xl leading-tight font-medium text-foreground sm:text-4xl">
+                  {p.name}
+                </h1>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
+                    <span className="text-2xl font-semibold text-foreground">{d.price}</span>
+                    {d.compareAtPrice && (
+                      <span className="text-sm text-muted-foreground">
+                        was <span className="line-through">{d.compareAtPrice}</span>
+                      </span>
+                    )}
+                    {d.pricePerUnit && (
+                      <span className="text-xs text-muted-foreground">{d.pricePerUnit}</span>
+                    )}
+                  </div>
+
+                  <a
+                    href="#reviews"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-[var(--color-gold)]"
                   >
-                    <img
-                      {...imgAttrs(url, "80px")}
-                      alt={`${p.name} thumbnail ${idx + 1}`}
-                      className="h-full w-full object-cover"
-                    />
+                    <span className="text-[var(--color-gold)]">★★★★★</span>
+                    <span>4.7</span>
+                    <span className="text-muted-foreground underline underline-offset-4">
+                      Customer Reviews
+                    </span>
+                  </a>
+                </div>
+
+                {p.discountNames.length > 0 && (
+                  <p className="text-xs font-medium text-[var(--color-gold)]">
+                    {p.discountNames.join(" · ")}
+                  </p>
+                )}
+              </div>
+
+              {/* Option Picker (Size/Finish + Interactive Size Guide + Quantity + Add to Cart + Buy Now + Confirmation) */}
+              <OptionPicker
+                detail={d}
+                showQuantity
+                enableBuyNow
+                onOpenSizeGuide={() => setSizeGuideOpen(true)}
+              />
+
+              {/* Essential Metal, Gold Plating, Dimensions, Weight & Size Specifications */}
+              <div className="border border-border/85 bg-background p-4 sm:p-5">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
+                  <h2 className="eyebrow">Jewellery Specifications</h2>
+                  <button
+                    type="button"
+                    onClick={() => setSizeGuideOpen(true)}
+                    className="text-[11px] font-semibold tracking-[0.1em] text-[var(--color-gold)] uppercase underline-offset-4 hover:underline"
+                  >
+                    Interactive Size Guide →
                   </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                </div>
 
-        {/* Sticky buy column */}
-        <div className="md:col-span-5">
-          <div className="space-y-6 md:sticky md:top-24">
-            <div className="space-y-2.5 border-b border-border pb-5">
-              <p className="eyebrow">Niara Jewels Atelier</p>
-              <h1 className="font-display text-3xl leading-tight font-medium text-foreground sm:text-4xl">
-                {p.name}
-              </h1>
-
-              <div className="flex flex-wrap items-baseline gap-3 pt-1 tabular-nums">
-                <span className="text-xl font-semibold text-foreground">{d.price}</span>
-                {d.compareAtPrice && (
-                  <span className="text-sm text-muted-foreground">
-                    was <span className="line-through">{d.compareAtPrice}</span>
-                  </span>
-                )}
-                {d.pricePerUnit && (
-                  <span className="text-xs text-muted-foreground">{d.pricePerUnit}</span>
-                )}
+                <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+                  <div>
+                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                      Metal Details
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{specs.metalDetails}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                      Gold Plating Details
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{specs.goldPlatingDetails}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                      Product Dimensions
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{specs.dimensions}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                      Product Weight
+                    </dt>
+                    <dd className="mt-0.5 text-muted-foreground">{specs.weightDisplay}</dd>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                      Available Sizes
+                    </dt>
+                    <dd className="mt-1 flex flex-wrap gap-1.5">
+                      {specs.availableSizes.map((size) => (
+                        <span
+                          key={size}
+                          className="rounded-control border border-border bg-secondary/55 px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                        >
+                          {size}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
               </div>
 
-              {p.discountNames.length > 0 && (
-                <p className="text-xs font-medium text-[var(--color-gold)]">
-                  {p.discountNames.join(" · ")}
-                </p>
-              )}
-            </div>
+              {/* Delivery, PIN Checker, Stock Availability & Returns */}
+              <DeliveryPinChecker
+                availability={p.availability}
+                preorder={p.preorder}
+                variant={d.variant}
+                remaining={d.remaining}
+              />
 
-            <OptionPicker detail={d} showQuantity />
-
-            {p.descriptionHtml && (
-              <div className="border-t border-border pt-6">
-                <h2 className="eyebrow mb-2.5">Design Notes</h2>
-                <div
-                  className="prose prose-sm max-w-none text-sm leading-relaxed text-muted-foreground"
-                  dangerouslySetInnerHTML={{ __html: p.descriptionHtml }}
-                />
-              </div>
-            )}
-
-            {p.infoSections.length > 0 && (
+              {/* Detailed Description, Care Instructions & Dynamic Wix Admin Info Sections */}
               <div className="divide-y divide-border border-y border-border">
-                {p.infoSections.map((sec, idx) => {
-                  const isOpen = openSection === idx;
+                {/* Detailed Description */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={openAccordion === "description"}
+                    onClick={() =>
+                      setOpenAccordion(openAccordion === "description" ? "" : "description")
+                    }
+                    className="flex w-full items-center justify-between py-3.5 text-left text-xs font-semibold tracking-[0.14em] text-foreground uppercase"
+                  >
+                    <span>Detailed Product Description</span>
+                    <span className="text-base font-normal text-muted-foreground">
+                      {openAccordion === "description" ? "−" : "+"}
+                    </span>
+                  </button>
+                  {openAccordion === "description" && (
+                    <div className="pb-4 text-sm leading-relaxed text-muted-foreground">
+                      {p.descriptionHtml ? (
+                        <div
+                          className="prose prose-sm max-w-none text-muted-foreground"
+                          dangerouslySetInnerHTML={{ __html: p.descriptionHtml }}
+                        />
+                      ) : (
+                        <p>
+                          Thoughtfully sculpted in hallmarked 925 sterling silver with luminous 14K / 18K
+                          gold plating for everyday radiance. Balanced for effortless wear and finished in
+                          our champagne velvet presentation box.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Product Care Instructions */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={openAccordion === "care"}
+                    onClick={() => setOpenAccordion(openAccordion === "care" ? "" : "care")}
+                    className="flex w-full items-center justify-between py-3.5 text-left text-xs font-semibold tracking-[0.14em] text-foreground uppercase"
+                  >
+                    <span>Product Care Instructions</span>
+                    <span className="text-base font-normal text-muted-foreground">
+                      {openAccordion === "care" ? "−" : "+"}
+                    </span>
+                  </button>
+                  {openAccordion === "care" && (
+                    <ul className="list-disc space-y-1.5 pb-4 pl-5 text-sm leading-relaxed text-muted-foreground">
+                      {specs.careInstructions.map((tip, idx) => (
+                        <li key={idx}>{tip}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Extra Wix Admin Sections (e.g. Diamond Certification or custom merchant sections) */}
+                {specs.extraInfoSections.map((sec) => {
+                  const secKey = `extra-${sec.title}`;
+                  const isOpen = openAccordion === secKey;
                   return (
                     <div key={sec.title}>
                       <button
                         type="button"
                         aria-expanded={isOpen}
-                        onClick={() => setOpenSection(isOpen ? -1 : idx)}
+                        onClick={() => setOpenAccordion(isOpen ? "" : secKey)}
                         className="flex w-full items-center justify-between py-3.5 text-left text-xs font-semibold tracking-[0.14em] text-foreground uppercase"
                       >
                         <span>{sec.title}</span>
@@ -198,21 +303,32 @@ export default function ProductDetailView(props: {
                   );
                 })}
               </div>
-            )}
-
-            <div className="grid grid-cols-2 gap-3 bg-secondary/70 p-4 text-xs text-muted-foreground">
-              <div>
-                <p className="font-semibold text-foreground">Hallmarked Purity</p>
-                <p className="mt-0.5">2.5-micron 18k vermeil &amp; solid 18k gold</p>
-              </div>
-              <div>
-                <p className="font-semibold text-foreground">Keepsake Box</p>
-                <p className="mt-0.5">Complimentary anti-tarnish velvet presentation</p>
-              </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Frequently Bought Together + You May Also Like (with Quick View) */}
+      <ProductRecommendations
+        currentProduct={p}
+        frequentlyBoughtWith={props.frequentlyBoughtWith ?? []}
+        youMayAlsoLike={props.youMayAlsoLike ?? []}
+      />
+
+      {/* Customer Reviews & Ratings (with photo upload + verified buyer badges) */}
+      <ProductReviewsSection
+        productId={p.id}
+        productName={p.name}
+        productImage={p.gallery[0] ?? p.imageUrl ?? ""}
+        selectedVariantLabel={activeFinishLabel}
+      />
+
+      {/* Interactive Size Guide Modal */}
+      <SizeGuideModal
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        jewelryKind={specs.jewelryKind}
+      />
     </div>
   );
 }

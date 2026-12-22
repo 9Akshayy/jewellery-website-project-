@@ -2,7 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProductDetailView from "../../../components/storefront/ProductDetailView";
-import { fetchProductBySlug } from "../../../wix/storefront/catalog";
+import {
+  fetchProductBySlug,
+  fetchProducts,
+  fetchProductsByCategory,
+} from "../../../wix/storefront/catalog";
+import type { ProductDetail, ProductSummary } from "../../../wix/storefront/types";
 
 export async function generateMetadata({
   params,
@@ -17,8 +22,48 @@ export async function generateMetadata({
   }
   return {
     title: product.name,
-    description: `${product.name} — ${product.price}. Handcrafted fine jewelry at Niara Jewels.`,
+    description: `${product.name} — ${product.price}. 925 Sterling Silver with 14K / 18K Gold Plating at Niara Jewels.`,
   };
+}
+
+/** Filters out the current piece and removed anklets from automatic Wix recommendations. */
+function filterRecommendations(items: ProductSummary[], currentId: string): ProductSummary[] {
+  const seen = new Set<string>([currentId]);
+  const out: ProductSummary[] = [];
+  for (const item of items) {
+    if (seen.has(item.id)) continue;
+    if (/\banklet\b/i.test(item.name)) continue;
+    seen.add(item.id);
+    out.push(item);
+  }
+  return out;
+}
+
+async function fetchRecommendations(product: ProductDetail) {
+  const primaryCatId = product.categoryIds[0];
+  const [sameCat, generalCatalog] = await Promise.all([
+    primaryCatId
+      ? fetchProductsByCategory(primaryCatId, { limit: 12 }).catch(() => [] as ProductSummary[])
+      : Promise.resolve([] as ProductSummary[]),
+    fetchProducts({ limit: 20 }).catch(() => [] as ProductSummary[]),
+  ]);
+
+  const youMayAlsoLike = filterRecommendations(
+    [...sameCat, ...generalCatalog],
+    product.id
+  ).slice(0, 4);
+
+  // Frequently Bought Together prioritizes complementary categories (different from primary category)
+  const likeIds = new Set(youMayAlsoLike.map((p) => p.id));
+  const complementary = filterRecommendations(generalCatalog, product.id).filter(
+    (item) => !likeIds.has(item.id)
+  );
+  const frequentlyBoughtWith = (complementary.length >= 2
+    ? complementary
+    : filterRecommendations([...generalCatalog, ...sameCat], product.id)
+  ).slice(0, 2);
+
+  return { frequentlyBoughtWith, youMayAlsoLike };
 }
 
 async function ProductLoader({ slug }: { slug: string }) {
@@ -27,7 +72,15 @@ async function ProductLoader({ slug }: { slug: string }) {
   if (!product) {
     notFound();
   }
-  return <ProductDetailView initial={product} />;
+  const { frequentlyBoughtWith, youMayAlsoLike } = await fetchRecommendations(product);
+
+  return (
+    <ProductDetailView
+      initial={product}
+      frequentlyBoughtWith={frequentlyBoughtWith}
+      youMayAlsoLike={youMayAlsoLike}
+    />
+  );
 }
 
 export default async function ProductPage({

@@ -16,6 +16,7 @@ import type {
   ProductOption,
   ProductSummary,
   ProductVariant,
+  ProductVideo,
   SubscriptionPlan,
   VariantInventory,
 } from "./types";
@@ -557,6 +558,27 @@ export function toBreadcrumbs(info: Raw | undefined): Breadcrumb[] {
     .map((b) => ({ id: b.categoryId, name: b.categoryName ?? "", slug: b.categorySlug ?? "" }));
 }
 
+/** Extract optional product videos uploaded in Wix Admin Media Gallery. */
+export function videoEntries(raw: Raw, imgSrc: ImgSrc): ProductVideo[] {
+  const out: ProductVideo[] = [];
+  const seen = new Set<string>();
+  for (const m of (raw.media?.itemsInfo?.items ?? []) as Raw[]) {
+    if (m?.mediaType !== "VIDEO" && !m?.video) continue;
+    const files = (m.video?.files ?? []) as Raw[];
+    const url = files.find((f) => typeof f?.url === "string")?.url ?? m.video?.url ?? "";
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    const posterRaw = m.thumbnail ?? m.video?.stillFrameMediaId;
+    const posterUrl = posterRaw ? imgSrc(posterRaw, 1200, 1200) || null : null;
+    out.push({
+      url: String(url),
+      posterUrl,
+      title: typeof m.title === "string" && m.title ? m.title : null,
+    });
+  }
+  return out;
+}
+
 export function toDetail(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): ProductDetail {
   const summary = toSummary(raw, imgSrc, mediaKey);
   const variants = toVariants(raw, imgSrc);
@@ -570,6 +592,11 @@ export function toDetail(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): ProductD
     maxPrice = hi.price || maxPrice;
     compareAtPrice = price !== maxPrice ? null : lo.compareAtPrice;
   }
+  const rawWeight =
+    raw.physicalProperties?.weight ??
+    raw.variantsInfo?.variants?.[0]?.physicalProperties?.weight;
+  const weight = typeof rawWeight === "number" && Number.isFinite(rawWeight) && rawWeight > 0 ? rawWeight : null;
+  const sku = variants.find((v) => v.sku)?.sku ?? raw.variantsInfo?.variants?.[0]?.sku ?? null;
   return {
     ...summary,
     price,
@@ -582,6 +609,9 @@ export function toDetail(raw: Raw, imgSrc: ImgSrc, mediaKey: MediaKey): ProductD
       .filter((s) => s.title || s.html),
     // De-duplicated on media identity, then resolved once at one size.
     gallery: mediaEntries(raw, mediaKey).map((m) => imgSrc(m, 1200, 1200)).filter(Boolean),
+    videos: videoEntries(raw, imgSrc),
+    weight,
+    sku,
     breadcrumbs: toBreadcrumbs(raw.breadcrumbsInfo),
     categoryIds: ((raw.directCategoriesInfo?.categories ?? []) as Raw[]).map((c) => id(c)).filter(Boolean),
     options: toOptions(raw, imgSrc),
