@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import ShopView from "../../../components/storefront/ShopView";
 import SubcategoryGrid from "../../../components/SubcategoryGrid";
 import {
+  COMING_SOON_COLLECTIONS,
+  CURATED_GIFTING_SUBCATEGORIES,
   HER_SUBCATEGORIES,
   HIM_SUBCATEGORIES,
   REMOVED_CATEGORY_SLUGS,
@@ -83,7 +85,8 @@ async function CategoryLoader({ slug }: { slug: string }) {
   const crumbs = category ? category.breadcrumbs : virtual!.breadcrumbs ?? [];
   const isHimSection = key === "him" || key.startsWith("him-");
   const isHerSection = key === "her";
-  const isComingSoon = key === "mini-mangalsutras";
+  const isGiftingSection = key === "curated-gifting";
+  const isComingSoonPage = key === "coming-soon";
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:py-10">
@@ -107,9 +110,9 @@ async function CategoryLoader({ slug }: { slug: string }) {
         <div className="space-y-2 md:col-span-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <p className="eyebrow">{displayEyebrow}</p>
-            {isComingSoon && (
+            {isComingSoonPage && (
               <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/60 bg-background px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-gold)] uppercase">
-                Coming Soon
+                Upcoming Launch
               </span>
             )}
           </div>
@@ -156,6 +159,24 @@ async function CategoryLoader({ slug }: { slug: string }) {
           activeSlug={key}
           variant="compact"
         />
+      )}
+
+      {isGiftingSection && (
+        <div className="mb-10">
+          <SubcategoryGrid
+            items={CURATED_GIFTING_SUBCATEGORIES}
+            eyebrowPrefix="Curated Gifting "
+          />
+        </div>
+      )}
+
+      {isComingSoonPage && (
+        <div className="mb-10">
+          <SubcategoryGrid
+            items={COMING_SOON_COLLECTIONS}
+            eyebrowPrefix="Coming Soon "
+          />
+        </div>
       )}
 
       <ShopView

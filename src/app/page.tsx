@@ -26,10 +26,6 @@ async function HomeLiveSections() {
 
   const byName = new Map(categories.map((c) => [c.name.toLowerCase(), c]));
 
-  const earringsCat = byName.get("earrings");
-  const necklacesCat = byName.get("necklaces");
-  const ringsCat = byName.get("rings");
-  const braceletsCat = byName.get("bracelets");
   const newArrivalsCat = byName.get("new arrivals");
   const bestsellersCat = byName.get("bestsellers");
   const giftsCat = byName.get("gifts under ₹2,000");
@@ -54,39 +50,31 @@ async function HomeLiveSections() {
     {
       name: "Earrings",
       href: "/category/earrings",
-      count: earringsCat?.productCount ?? 12,
       imageUrl: "/sections/earrings-jhumka.jpg",
     },
     {
       name: "Necklaces",
       href: "/category/necklaces",
-      count: necklacesCat?.productCount ?? 10,
       imageUrl: "/sections/necklace-emerald.jpg",
     },
     {
       name: "Rings",
       href: "/category/rings",
-      count: ringsCat?.productCount ?? 8,
       imageUrl: "/sections/ring-solitaire.jpg",
     },
     {
       name: "Bracelets",
       href: "/category/bracelets",
-      count: braceletsCat?.productCount ?? 6,
       imageUrl: "/sections/bracelet-cuff.jpg",
     },
     {
       name: "Mini Mangalsutras",
       href: "/category/mini-mangalsutras",
-      count: miniMangalsutras.length || null,
-      tag: "Coming Soon",
       imageUrl: MINI_MANGALSUTRA_IMAGE,
     },
     {
       name: "HIM",
       href: "/category/him",
-      count: HIM_SUBCATEGORIES.length,
-      subtitle: "4 Subcategories",
       imageUrl: "/sections/ring-stack.jpg",
     },
   ];
@@ -125,23 +113,10 @@ async function HomeLiveSections() {
                   className="h-full w-full object-cover brightness-105 transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="mt-3 flex items-baseline justify-between gap-2 px-0.5 pb-1">
+              <div className="mt-3 px-0.5 pb-1">
                 <span className="font-display text-lg font-medium text-foreground group-hover:text-[var(--color-gold)]">
                   {cat.name}
                 </span>
-                {cat.tag ? (
-                  <span className="text-[9.5px] font-semibold tracking-[0.08em] text-[var(--color-gold)] uppercase">
-                    {cat.tag}
-                  </span>
-                ) : cat.subtitle ? (
-                  <span className="text-[10px] font-medium text-muted-foreground uppercase">
-                    4 edits
-                  </span>
-                ) : typeof cat.count === "number" ? (
-                  <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
-                    {cat.count}
-                  </span>
-                ) : null}
               </div>
             </Link>
           ))}
@@ -161,7 +136,7 @@ async function HomeLiveSections() {
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">
                 Luminous 18k gold vermeil designs across Rings, Earrings, Chains &amp; Necklaces,
-                Mini Mangalsutras – 18K Gold Plated (Coming Soon), and Bracelets.
+                Mini Mangalsutras – 18K Gold Plated, and Bracelets.
               </p>
             </div>
             <Link
@@ -196,14 +171,9 @@ async function HomeLiveSections() {
                   <Link
                     key={sub.name}
                     href={sub.href}
-                    className="inline-flex items-center gap-1.5 rounded-control border border-border bg-secondary/50 px-3 py-1 text-[11px] font-medium tracking-[0.08em] text-foreground uppercase transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    className="inline-flex items-center rounded-control border border-border bg-secondary/50 px-3 py-1 text-[11px] font-medium tracking-[0.08em] text-foreground uppercase transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                   >
-                    <span>{sub.name}</span>
-                    {sub.comingSoon && (
-                      <span className="rounded-full bg-[var(--color-gold-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--color-gold)]">
-                        Coming Soon
-                      </span>
-                    )}
+                    {sub.name}
                   </Link>
                 ))}
               </div>
@@ -302,12 +272,7 @@ async function HomeLiveSections() {
         <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:py-12">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
             <div>
-              <div className="flex items-center gap-2">
-                <p className="eyebrow">Modern Heritage</p>
-                <span className="inline-flex items-center rounded-full border border-[var(--color-gold)]/60 bg-[var(--color-gold-soft)] px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-gold)] uppercase">
-                  Coming Soon
-                </span>
-              </div>
+              <p className="eyebrow">Modern Heritage</p>
               <h2 className="mt-1 font-display text-3xl font-medium text-foreground sm:text-4xl">
                 Mini Mangalsutras – 18K Gold Plated
               </h2>
@@ -414,28 +379,31 @@ export default function HomePage() {
       {/* Full-Bleed Flagship Editorial Hero Banner */}
       <HeroBannerShowcase />
 
-      {/* Crisp House Assortment Bar */}
+      {/* Crisp House Assortment Bar (Category Names Only — No Inventory Counts) */}
       <section className="border-b border-border bg-secondary/45">
         <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8">
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              { name: "Earrings", count: "12 →", href: "/category/earrings" },
-              { name: "Necklaces", count: "10 →", href: "/category/necklaces" },
-              { name: "Rings", count: "8 →", href: "/category/rings" },
-              { name: "Bracelets", count: "6 →", href: "/category/bracelets" },
-              { name: "Mini Mangalsutras", count: "Shop →", href: "/category/mini-mangalsutras" },
-              { name: "HIM", count: "4 edits →", href: "/category/him" },
+              { name: "Earrings", href: "/category/earrings" },
+              { name: "Necklaces", href: "/category/necklaces" },
+              { name: "Rings", href: "/category/rings" },
+              { name: "Bracelets", href: "/category/bracelets" },
+              { name: "Mini Mangalsutras", href: "/category/mini-mangalsutras" },
+              { name: "HIM", href: "/category/him" },
             ].map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="group flex items-baseline justify-between border border-border/80 bg-background px-3.5 py-2.5 transition-colors hover:border-[var(--color-gold)]"
+                className="group flex items-center justify-between border border-border/80 bg-background px-3.5 py-2.5 transition-colors hover:border-[var(--color-gold)]"
               >
                 <span className="font-display text-base font-medium text-foreground group-hover:text-[var(--color-gold)]">
                   {item.name}
                 </span>
-                <span className="text-[11px] font-medium text-muted-foreground tabular-nums">
-                  {item.count}
+                <span
+                  aria-hidden="true"
+                  className="text-xs font-medium text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--color-gold)]"
+                >
+                  →
                 </span>
               </Link>
             ))}

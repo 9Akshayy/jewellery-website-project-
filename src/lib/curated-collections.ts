@@ -68,7 +68,6 @@ export const HER_SUBCATEGORIES: SubcategoryCardSpec[] = [
     href: "/category/mini-mangalsutras",
     subtitle: "Modern 18k gold-plated heirloom links",
     imageUrl: "/sections/mini-mangalsutra.jpg",
-    comingSoon: true,
   },
   {
     name: "Bracelets",
@@ -111,10 +110,63 @@ export const HIM_SUBCATEGORIES: SubcategoryCardSpec[] = [
   },
 ];
 
+export const CURATED_GIFTING_SUBCATEGORIES: SubcategoryCardSpec[] = [
+  {
+    name: "Shop for Her",
+    slug: "her",
+    href: "/category/her",
+    subtitle: "Luminous rings, earrings, chains & bracelets",
+    imageUrl: "/sections/new-arrivals.jpg",
+  },
+  {
+    name: "Shop for Him",
+    slug: "him",
+    href: "/category/him",
+    subtitle: "Chains, signet rings, ear studs & cuffs",
+    imageUrl: "/sections/bracelet-cuff.jpg",
+  },
+  {
+    name: "New Arrivals",
+    slug: "new-arrivals",
+    href: "/category/new-arrivals",
+    subtitle: "Latest small-batch atelier releases",
+    imageUrl: "/sections/gifts-under-2000.jpg",
+  },
+];
+
+export const COMING_SOON_COLLECTIONS: SubcategoryCardSpec[] = [
+  {
+    name: "Mini Mangalsutras – 18K Gold Plated",
+    slug: "mini-mangalsutras",
+    href: "/category/mini-mangalsutras",
+    subtitle: "Delicate onyx & 18K gold-plated heirloom silhouettes",
+    imageUrl: "/sections/mini-mangalsutra.jpg",
+    comingSoon: true,
+  },
+  {
+    name: "Heritage Layered Chains Capsule",
+    slug: "necklaces",
+    href: "/category/necklaces",
+    subtitle: "Fine box, herringbone & medallion layering sets",
+    imageUrl: "/sections/her-chains-necklaces.jpg",
+    comingSoon: true,
+  },
+  {
+    name: "Sculpted Evening Bracelets",
+    slug: "bracelets",
+    href: "/category/bracelets",
+    subtitle: "Articulated tennis links & satin-hammered bangles",
+    imageUrl: "/sections/her-bracelets.jpg",
+    comingSoon: true,
+  },
+];
+
 export const EXTRA_NAV_CATEGORIES: { name: string; slug: string }[] = [
-  { name: "Mini Mangalsutras", slug: "mini-mangalsutras" },
-  { name: "HIM", slug: "him" },
   { name: "Shop for Her", slug: "her" },
+  { name: "Shop for Him", slug: "him" },
+  { name: "Curated Gifting", slug: "curated-gifting" },
+  { name: "Coming Soon", slug: "coming-soon" },
+  { name: "Mini Mangalsutras", slug: "mini-mangalsutras" },
 ];
 
 async function fetchByCategoryNames(
@@ -148,9 +200,9 @@ export const VIRTUAL_COLLECTIONS: Record<string, VirtualCollectionSpec> = {
   "mini-mangalsutras": {
     slug: "mini-mangalsutras",
     name: "Mini Mangalsutras – 18K Gold Plated",
-    eyebrow: "Coming Soon · Modern Heritage",
+    eyebrow: "Modern Heritage",
     description:
-      "Contemporary fine-chain and onyx-beaded mini mangalsutras crafted in 18k gold plate for effortless everyday wear — launching soon.",
+      "Contemporary fine-chain and onyx-beaded mini mangalsutras crafted in 18k gold plate for effortless everyday wear.",
     imageUrl: "/sections/mini-mangalsutra.jpg",
     matchProducts: async (categories) => {
       const [mRes, oRes, bracelets] = await Promise.all([
@@ -246,6 +298,44 @@ export const VIRTUAL_COLLECTIONS: Record<string, VirtualCollectionSpec> = {
     matchProducts: async (categories) => {
       const items = await fetchByCategoryNames(categories, ["Bracelets"], 12);
       return items.length > 0 ? items : [];
+    },
+  },
+  "curated-gifting": {
+    slug: "curated-gifting",
+    name: "Curated Gifting",
+    eyebrow: "Presented in Anti-Tarnish Velvet",
+    description:
+      "Thoughtfully chosen keepsakes for Her, for Him, and fresh New Arrivals — packaged in our signature champagne velvet box.",
+    imageUrl: "/sections/gifts-under-2000.jpg",
+    matchProducts: async (categories) => {
+      const gifts = await fetchByCategoryNames(
+        categories,
+        ["Gifts Under ₹2,000", "New Arrivals", "Bestsellers"],
+        8
+      );
+      if (gifts.length > 0) return gifts.slice(0, 12);
+      return fetchByCategoryNames(categories, ["Earrings", "Necklaces", "Rings", "Bracelets"], 4);
+    },
+  },
+  "coming-soon": {
+    slug: "coming-soon",
+    name: "Coming Soon",
+    eyebrow: "Upcoming Atelier Releases",
+    description:
+      "Preview upcoming seasonal releases and limited-batch capsules arriving soon at Niara Jewels — including 18K gold-plated Mini Mangalsutras and layered fine silhouettes.",
+    imageUrl: "/sections/mini-mangalsutra.jpg",
+    matchProducts: async (categories) => {
+      const [mRes, oRes, upcoming] = await Promise.all([
+        searchCatalog({ search: "Mangalsutra", limit: 12 }).then((r) => r.products).catch(() => []),
+        searchCatalog({ search: "Onyx", limit: 8 }).then((r) => r.products).catch(() => []),
+        fetchByCategoryNames(categories, ["New Arrivals", "Necklaces", "Bracelets"], 6),
+      ]);
+      const seen = new Set<string>();
+      return [...mRes, ...oRes, ...upcoming].filter((p) => {
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      }).slice(0, 12);
     },
   },
 };

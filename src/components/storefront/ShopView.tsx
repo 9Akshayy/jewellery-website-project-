@@ -76,11 +76,6 @@ export default function ShopView(props: {
                 }`}
               >
                 {c.name}
-                {typeof c.productCount === "number" && (
-                  <span className={`ml-1.5 text-[10px] ${isActive ? "opacity-75" : "text-muted-foreground"}`}>
-                    {c.productCount}
-                  </span>
-                )}
               </Link>
             );
           })}

@@ -8,44 +8,172 @@ import JewelryConciergeChat from "./JewelryConciergeChat";
 import CartButton from "./storefront/CartButton";
 import CartDrawer from "./storefront/CartDrawer";
 
-const HEADER_NAV = [
-  { label: "Shop All", href: "/shop" },
-  { label: "New Arrivals", href: "/category/new-arrivals" },
-  { label: "Earrings", href: "/category/earrings" },
-  { label: "Necklaces", href: "/category/necklaces" },
-  { label: "Rings", href: "/category/rings" },
-  { label: "Bracelets", href: "/category/bracelets" },
-  { label: "Mini Mangalsutras", href: "/category/mini-mangalsutras" },
-  { label: "HIM", href: "/category/him" },
-  { label: "Bestsellers", href: "/category/bestsellers" },
-];
+interface PrimaryNavGroup {
+  label: string;
+  href: string;
+  description: string;
+  subcategories: { label: string; href: string; note?: string }[];
+}
 
-const MOBILE_NAV = [
-  ...HEADER_NAV,
-  { label: "Shop for Her", href: "/category/her" },
-  { label: "Gifts Under ₹2,000", href: `/category/${encodeURIComponent("gifts-under-₹2000")}` },
+const PRIMARY_NAV: PrimaryNavGroup[] = [
+  {
+    label: "Shop for Her",
+    href: "/category/her",
+    description: "Luminous 18K gold vermeil silhouettes crafted for her.",
+    subcategories: [
+      { label: "Rings", href: "/category/rings" },
+      { label: "Earrings", href: "/category/earrings" },
+      { label: "Chains & Necklaces", href: "/category/necklaces" },
+      { label: "Mini Mangalsutras – 18K Gold Plated", href: "/category/mini-mangalsutras" },
+      { label: "Bracelets", href: "/category/bracelets" },
+    ],
+  },
+  {
+    label: "Shop for Him",
+    href: "/category/him",
+    description: "Architectural chains, signets, ear studs & cuffs.",
+    subcategories: [
+      { label: "Chains", href: "/category/him-chains" },
+      { label: "Rings", href: "/category/him-rings" },
+      { label: "Ear Studs", href: "/category/him-ear-studs" },
+      { label: "Bracelets", href: "/category/him-bracelets" },
+    ],
+  },
+  {
+    label: "Curated Gifting",
+    href: "/category/curated-gifting",
+    description: "Keepsakes presented in anti-tarnish champagne velvet.",
+    subcategories: [
+      { label: "Shop for Her", href: "/category/her" },
+      { label: "Shop for Him", href: "/category/him" },
+      { label: "New Arrivals", href: "/category/new-arrivals" },
+    ],
+  },
+  {
+    label: "Coming Soon",
+    href: "/category/coming-soon",
+    description: "Upcoming collections & limited-batch atelier releases.",
+    subcategories: [
+      { label: "Mini Mangalsutras – 18K Gold Plated", href: "/category/mini-mangalsutras", note: "Upcoming Capsule" },
+      { label: "Heritage Layered Chains Capsule", href: "/category/coming-soon", note: "Preview" },
+      { label: "Sculpted Evening Bracelets", href: "/category/coming-soon", note: "Preview" },
+    ],
+  },
 ];
 
 function DesktopNavLinks({ activePath }: { activePath: string | null }) {
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setOpenGroup(null);
+  }, [activePath]);
+
+  useEffect(() => {
+    if (!openGroup) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenGroup(null);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenGroup(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, [openGroup]);
+
   return (
     <nav
+      ref={navRef}
       aria-label="Main navigation"
-      className="hidden flex-1 items-center justify-center gap-4 xl:gap-6 lg:flex"
+      className="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-10"
     >
-      {HEADER_NAV.map((item) => {
-        const active = activePath === item.href;
+      {PRIMARY_NAV.map((group) => {
+        const isActive =
+          activePath === group.href ||
+          group.subcategories.some((sub) => activePath === sub.href);
+        const isOpen = openGroup === group.label;
+
         return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`relative whitespace-nowrap py-1 text-[11px] font-medium tracking-[0.13em] uppercase transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-center after:bg-[var(--color-gold)] after:transition-transform after:duration-300 ${
-              active
-                ? "text-foreground after:scale-x-100"
-                : "text-foreground/85 hover:text-foreground after:scale-x-0 hover:after:scale-x-100"
-            }`}
+          <div
+            key={group.label}
+            className="relative"
+            onMouseEnter={() => setOpenGroup(group.label)}
+            onMouseLeave={() => setOpenGroup(null)}
           >
-            {item.label}
-          </Link>
+            <Link
+              href={group.href}
+              aria-expanded={isOpen}
+              onFocus={() => setOpenGroup(group.label)}
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-[12px] tracking-[0.15em] uppercase no-underline transition-colors duration-200 ${
+                isActive || isOpen
+                  ? "font-semibold text-[var(--color-gold)]"
+                  : "font-medium text-foreground/90 hover:text-[var(--color-gold)]"
+              }`}
+            >
+              <span>{group.label}</span>
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+                className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </Link>
+
+            {isOpen && (
+              <div
+                role="region"
+                aria-label={`${group.label} subcategories`}
+                className="absolute left-1/2 top-full z-40 w-72 -translate-x-1/2 pt-1.5"
+              >
+                <div className="border border-border/90 bg-background p-4 shadow-[0_18px_42px_-16px_rgba(23,20,18,0.22)]">
+                  <div className="border-b border-border/70 pb-2.5">
+                    <Link
+                      href={group.href}
+                      onClick={() => setOpenGroup(null)}
+                      className="flex items-center justify-between font-display text-lg font-medium text-foreground hover:text-[var(--color-gold)]"
+                    >
+                      <span>{group.label}</span>
+                      <span className="text-xs font-sans text-[var(--color-gold)]">→</span>
+                    </Link>
+                    <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                      {group.description}
+                    </p>
+                  </div>
+
+                  <ul className="mt-2.5 space-y-1">
+                    {group.subcategories.map((sub) => (
+                      <li key={`${group.label}-${sub.label}`}>
+                        <Link
+                          href={sub.href}
+                          onClick={() => setOpenGroup(null)}
+                          className="flex items-center justify-between rounded-xs px-2 py-1.5 text-xs font-medium tracking-[0.04em] text-foreground/90 transition-colors hover:bg-secondary/70 hover:text-[var(--color-gold)]"
+                        >
+                          <span>{sub.label}</span>
+                          {sub.note && (
+                            <span className="ml-2 shrink-0 text-[9.5px] tracking-[0.08em] text-[var(--color-gold)] uppercase">
+                              {sub.note}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
         );
       })}
     </nav>
@@ -59,6 +187,7 @@ function DesktopNavWithActive() {
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<string>("Shop for Her");
   const menuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -86,10 +215,10 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
             Fine 18k Gold Vermeil &amp; Hallmarked 925 Sterling Silver
           </span>
           <Link
-            href={`/category/${encodeURIComponent("gifts-under-₹2000")}`}
+            href="/category/curated-gifting"
             className="hidden shrink-0 font-semibold text-[var(--color-gold)] underline-offset-4 hover:underline sm:inline"
           >
-            Curated Gifts Under ₹2,000 →
+            Explore Curated Gifting →
           </Link>
         </div>
       </div>
@@ -143,25 +272,18 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="eyebrow">HER Collection</h2>
+            <h2 className="eyebrow">Shop for Her</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/category/rings" className="hover:text-foreground">Rings</Link></li>
               <li><Link href="/category/earrings" className="hover:text-foreground">Earrings</Link></li>
               <li><Link href="/category/necklaces" className="hover:text-foreground">Chains &amp; Necklaces</Link></li>
-              <li>
-                <Link href="/category/mini-mangalsutras" className="inline-flex flex-wrap items-center gap-1.5 hover:text-foreground">
-                  <span>Mini Mangalsutras – 18K Gold Plated</span>
-                  <span className="rounded-full border border-[var(--color-gold)]/50 bg-[var(--color-gold-soft)] px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.08em] text-[var(--color-gold)] uppercase">
-                    Coming Soon
-                  </span>
-                </Link>
-              </li>
+              <li><Link href="/category/mini-mangalsutras" className="hover:text-foreground">Mini Mangalsutras – 18K Gold Plated</Link></li>
               <li><Link href="/category/bracelets" className="hover:text-foreground">Bracelets</Link></li>
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h2 className="eyebrow">HIM Collection</h2>
+            <h2 className="eyebrow">Shop for Him</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/category/him-chains" className="hover:text-foreground">Chains</Link></li>
               <li><Link href="/category/him-rings" className="hover:text-foreground">Rings</Link></li>
@@ -171,20 +293,13 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="eyebrow">Curated Edits</h2>
+            <h2 className="eyebrow">Curated Gifting &amp; Launches</h2>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/category/curated-gifting" className="hover:text-foreground">Curated Gifting</Link></li>
               <li><Link href="/category/her" className="hover:text-foreground">Shop for Her</Link></li>
               <li><Link href="/category/him" className="hover:text-foreground">Shop for Him</Link></li>
               <li><Link href="/category/new-arrivals" className="hover:text-foreground">New Arrivals</Link></li>
-              <li><Link href="/category/bestsellers" className="hover:text-foreground">Bestsellers</Link></li>
-              <li>
-                <Link
-                  href={`/category/${encodeURIComponent("gifts-under-₹2000")}`}
-                  className="hover:text-foreground"
-                >
-                  Gifts Under ₹2,000
-                </Link>
-              </li>
+              <li><Link href="/category/coming-soon" className="font-medium text-foreground hover:text-[var(--color-gold)]">Coming Soon</Link></li>
             </ul>
           </div>
         </div>
@@ -220,17 +335,54 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
                 </svg>
               </button>
             </div>
-            <nav className="mt-6 flex flex-1 flex-col gap-1 overflow-y-auto">
-              {MOBILE_NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b border-border/50 py-3 text-sm font-medium tracking-[0.1em] text-foreground uppercase hover:text-[var(--color-gold)]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <nav aria-label="Mobile navigation" className="mt-5 flex flex-1 flex-col overflow-y-auto">
+              {PRIMARY_NAV.map((group) => {
+                const isExpanded = expandedMobile === group.label;
+                return (
+                  <div key={group.label} className="border-b border-border/60 py-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={group.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="flex-1 py-2 text-sm font-semibold tracking-[0.12em] text-foreground uppercase hover:text-[var(--color-gold)]"
+                      >
+                        {group.label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-label={`Toggle ${group.label} subcategories`}
+                        onClick={() => setExpandedMobile(isExpanded ? "" : group.label)}
+                        className="px-2 py-1 text-base text-muted-foreground"
+                      >
+                        {isExpanded ? "−" : "+"}
+                      </button>
+                    </div>
+                    {isExpanded && (
+                      <ul className="mb-2 ml-2 space-y-1 border-l border-border pl-3">
+                        {group.subcategories.map((sub) => (
+                          <li key={`${group.label}-${sub.label}`}>
+                            <Link
+                              href={sub.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="block py-1.5 text-xs font-medium tracking-[0.04em] text-muted-foreground hover:text-[var(--color-gold)]"
+                            >
+                              {sub.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+              <Link
+                href="/shop"
+                onClick={() => setMenuOpen(false)}
+                className="mt-4 rounded-control border border-primary px-4 py-2.5 text-center text-xs font-semibold tracking-[0.14em] text-foreground uppercase hover:bg-primary hover:text-primary-foreground"
+              >
+                Explore All Designs
+              </Link>
             </nav>
           </div>
         </div>
