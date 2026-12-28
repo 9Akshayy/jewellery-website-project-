@@ -85,10 +85,11 @@ const CAMPAIGN_SLIDES: CampaignSlide[] = [
     secondaryHref: GIFTS_HREF,
     imageUrl: "/sections/hero-model-him.jpg",
     alt: "Indian male model wearing 18k gold rope chain, solitaire ear stud, brushed signet ring, and architectural cuff bracelet",
-    imageClass: "object-[72%_18%] sm:object-[center_18%] lg:left-auto lg:right-0 lg:w-[54%] lg:object-[center_20%]",
+    imageClass:
+      "object-[72%_18%] sm:object-[center_18%] lg:left-auto lg:right-0 lg:w-[54%] lg:object-[center_20%] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_28%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_28%)]",
     bgTone: "bg-[#11252e]",
     gradientClass:
-      "bg-gradient-to-r from-[#0f2129] via-[#0f2129]/95 via-45% to-transparent lg:from-[#0f2129] lg:via-[#0f2129]/82 lg:via-50% lg:to-[#0f2129]/5",
+      "bg-gradient-to-r from-[#0f2129] via-[#0f2129]/82 via-42% to-transparent lg:from-[#0f2129] lg:via-[#0f2129]/55 lg:via-45% lg:to-transparent",
   },
 ];
 
