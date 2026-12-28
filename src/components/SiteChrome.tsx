@@ -135,17 +135,17 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
               <div
                 role="region"
                 aria-label={`${group.label} subcategories`}
-                className="absolute left-1/2 top-full z-40 w-72 -translate-x-1/2 pt-1.5"
+                className="absolute left-1/2 top-full z-40 w-72 -translate-x-1/2 pt-2"
               >
-                <div className="border border-border/90 bg-background p-4 shadow-[0_18px_42px_-16px_rgba(23,20,18,0.22)]">
-                  <div className="border-b border-border/70 pb-2.5">
+                <div className="rounded-2xl bg-background p-4 shadow-[0_24px_54px_-18px_rgba(22,54,44,0.22)] ring-1 ring-border/70">
+                  <div className="border-b border-border/60 pb-2.5">
                     <Link
                       href={group.href}
                       onClick={() => setOpenGroup(null)}
                       className="flex items-center justify-between font-display text-lg font-medium text-foreground hover:text-[var(--color-gold)]"
                     >
                       <span>{group.label}</span>
-                      <span className="text-xs font-sans text-[var(--color-gold)]">→</span>
+                      <span className="font-sans text-xs text-[var(--color-gold)]">→</span>
                     </Link>
                     <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                       {group.description}
@@ -158,7 +158,7 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
                         <Link
                           href={sub.href}
                           onClick={() => setOpenGroup(null)}
-                          className="flex items-center justify-between rounded-xs px-2 py-1.5 text-xs font-medium tracking-[0.04em] text-foreground/90 transition-colors hover:bg-secondary/70 hover:text-[var(--color-gold)]"
+                          className="flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-medium tracking-[0.04em] text-foreground/90 transition-colors hover:bg-[var(--color-emerald-soft)] hover:text-primary"
                         >
                           <span>{sub.label}</span>
                           {sub.note && (
@@ -209,21 +209,22 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <div className="border-b border-border/70 bg-secondary text-foreground">
+      {/* Rich Deep Emerald Announcement Bar with Champagne Gold Accent */}
+      <div className="bg-[#112821] text-[#f5efe4]">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-2 text-[11px] tracking-[0.16em] uppercase sm:px-8">
-          <span className="truncate font-medium text-foreground/85">
-            Fine 18k Gold Vermeil &amp; Hallmarked 925 Sterling Silver
+          <span className="truncate font-medium text-[#f5efe4]/90">
+            Fine 18K Gold Vermeil &amp; Hallmarked 925 Sterling Silver
           </span>
           <Link
             href="/category/curated-gifting"
-            className="hidden shrink-0 font-semibold text-[var(--color-gold)] underline-offset-4 hover:underline sm:inline"
+            className="hidden shrink-0 font-semibold text-[#dfc07b] underline-offset-4 hover:underline sm:inline"
           >
-            Explore Curated Gifting →
+            Festive Secret Santa Gifting →
           </Link>
         </div>
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-border/90 bg-background/95 shadow-[0_1px_0_0_rgba(182,141,64,0.08)] backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/94 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
           <div className="flex items-center gap-3 lg:hidden">
             <button
@@ -257,54 +258,63 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-border bg-secondary/75 text-foreground">
+      {/* Deep Forest Emerald Footer with Warm Champagne Gold Typography */}
+      <footer className="bg-[#112821] text-[#f5efe4]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
           <div className="space-y-4 md:col-span-4">
-            <BrandLogo href="" showTagline />
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            <div className="inline-block rounded-2xl bg-[#faf6f0] px-4 py-2.5">
+              <BrandLogo href="" showTagline />
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#d9d2c4]">
               Architectural fine jewelry crafted in 2.5-micron 18k gold vermeil over hallmarked 925
               sterling silver alongside modern heritage mini mangalsutras and signature pieces for
               her and him.
             </p>
-            <p className="text-xs tracking-[0.16em] text-[var(--color-gold)] uppercase">
+            <p className="text-xs tracking-[0.16em] text-[#dfc07b] uppercase">
               Hand-Finished in Small Batches
             </p>
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="eyebrow">Shop for Her</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/category/rings" className="hover:text-foreground">Rings</Link></li>
-              <li><Link href="/category/earrings" className="hover:text-foreground">Earrings</Link></li>
-              <li><Link href="/category/necklaces" className="hover:text-foreground">Chains &amp; Necklaces</Link></li>
-              <li><Link href="/category/mini-mangalsutras" className="hover:text-foreground">Mini Mangalsutras – 18K Gold Plated</Link></li>
-              <li><Link href="/category/bracelets" className="hover:text-foreground">Bracelets</Link></li>
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
+              Shop for Her
+            </h2>
+            <ul className="space-y-2 text-sm text-[#d9d2c4]">
+              <li><Link href="/category/rings" className="hover:text-[#dfc07b]">Rings</Link></li>
+              <li><Link href="/category/earrings" className="hover:text-[#dfc07b]">Earrings</Link></li>
+              <li><Link href="/category/necklaces" className="hover:text-[#dfc07b]">Chains &amp; Necklaces</Link></li>
+              <li><Link href="/category/mini-mangalsutras" className="hover:text-[#dfc07b]">Mini Mangalsutras – 18K Gold Plated</Link></li>
+              <li><Link href="/category/bracelets" className="hover:text-[#dfc07b]">Bracelets</Link></li>
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h2 className="eyebrow">Shop for Him</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/category/him-chains" className="hover:text-foreground">Chains</Link></li>
-              <li><Link href="/category/him-rings" className="hover:text-foreground">Rings</Link></li>
-              <li><Link href="/category/him-ear-studs" className="hover:text-foreground">Ear Studs</Link></li>
-              <li><Link href="/category/him-bracelets" className="hover:text-foreground">Bracelets</Link></li>
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
+              Shop for Him
+            </h2>
+            <ul className="space-y-2 text-sm text-[#d9d2c4]">
+              <li><Link href="/category/him-chains" className="hover:text-[#dfc07b]">Chains</Link></li>
+              <li><Link href="/category/him-rings" className="hover:text-[#dfc07b]">Rings</Link></li>
+              <li><Link href="/category/him-ear-studs" className="hover:text-[#dfc07b]">Ear Studs</Link></li>
+              <li><Link href="/category/him-bracelets" className="hover:text-[#dfc07b]">Bracelets</Link></li>
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="eyebrow">Curated Gifting &amp; Launches</h2>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/category/curated-gifting" className="hover:text-foreground">Curated Gifting</Link></li>
-              <li><Link href="/category/her" className="hover:text-foreground">Shop for Her</Link></li>
-              <li><Link href="/category/him" className="hover:text-foreground">Shop for Him</Link></li>
-              <li><Link href="/category/new-arrivals" className="hover:text-foreground">New Arrivals</Link></li>
-              <li><Link href="/category/coming-soon" className="font-medium text-foreground hover:text-[var(--color-gold)]">Coming Soon</Link></li>
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
+              Curated Gifting &amp; Launches
+            </h2>
+            <ul className="space-y-2 text-sm text-[#d9d2c4]">
+              <li><Link href="/category/curated-gifting" className="hover:text-[#dfc07b]">Curated Gifting</Link></li>
+              <li><Link href="/category/her" className="hover:text-[#dfc07b]">Shop for Her</Link></li>
+              <li><Link href="/category/him" className="hover:text-[#dfc07b]">Shop for Him</Link></li>
+              <li><Link href="/category/new-arrivals" className="hover:text-[#dfc07b]">New Arrivals</Link></li>
+              <li><Link href="/category/coming-soon" className="font-medium text-[#fbf7f0] hover:text-[#dfc07b]">Coming Soon</Link></li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-border/80">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-muted-foreground sm:px-8">
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#c7c0b2] sm:px-8">
             <span>© 2026 Niara Jewels. All rights reserved.</span>
             <span>Prices in INR (₹)</span>
           </div>
@@ -379,7 +389,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
               <Link
                 href="/shop"
                 onClick={() => setMenuOpen(false)}
-                className="mt-4 rounded-control border border-primary px-4 py-2.5 text-center text-xs font-semibold tracking-[0.14em] text-foreground uppercase hover:bg-primary hover:text-primary-foreground"
+                className="mt-4 rounded-full bg-primary px-4 py-2.5 text-center text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase hover:bg-[var(--color-gold)] hover:text-[#112821]"
               >
                 Explore All Designs
               </Link>

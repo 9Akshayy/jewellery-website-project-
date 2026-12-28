@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
 /* ─── NIARA JEWELS LUXURY DESIGN SYSTEM ────────────────────────────────────────────────────
-   Shared @theme tokens consumed by both shipped Wix Storefront components and custom pages.
-   Bright, luminous ivory surface with crisp obsidian contrast and warm champagne gold. */
+   Rich jewel-flattering palette: Warm Porcelain Ivory, Deep Forest Emerald, Antique Gold,
+   Blush Travertine, Sage Mist & Midnight Sapphire. (Deliberately avoids plain B&W and logo maroon.) */
 @theme {
-  --color-background: hsl(42 42% 99%);
-  --color-foreground: hsl(24 14% 11%);
-  --color-primary: hsl(24 14% 12%);
-  --color-primary-foreground: hsl(42 42% 99%);
-  --color-secondary: hsl(38 28% 95.5%);
-  --color-secondary-foreground: hsl(24 14% 11%);
-  --color-muted-foreground: hsl(28 9% 38%);
-  --color-border: hsl(36 22% 89%);
-  --color-destructive: hsl(0 72% 42%);
-  --color-gold: hsl(38 56% 42%);
-  --color-gold-soft: hsl(40 50% 91%);
-  --color-obsidian: hsl(24 15% 11%);
+  --color-background: #faf6f0;
+  --color-foreground: #162620;
+  --color-primary: #16362c;
+  --color-primary-foreground: #fbf7f0;
+  --color-secondary: #f2e9dc;
+  --color-secondary-foreground: #162620;
+  --color-muted-foreground: #4f5953;
+  --color-border: #e4d8c7;
+  --color-destructive: #b4232c;
 
-  --radius-lg: 10px;
-  --radius-md: 4px;
-  --radius-sm: 2px;
-  --radius-control: 2px;
+  --color-gold: #a97a2c;
+  --color-gold-light: #dfc07b;
+  --color-gold-soft: #f5ebd2;
+  --color-emerald: #16362c;
+  --color-emerald-deep: #0d211b;
+  --color-emerald-soft: #e6efe9;
+  --color-blush: #f4e8dc;
+  --color-sapphire: #142b3a;
+  --color-obsidian: #162620;
+
+  --radius-lg: 18px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  --radius-control: 9999px;
 
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
@@ -42,16 +49,16 @@
   }
 
   ::selection {
-    background-color: hsl(38 56% 42% / 0.22);
+    background-color: rgba(169, 122, 44, 0.22);
     color: var(--color-foreground);
   }
 }
 
 @layer utilities {
   .eyebrow {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-gold);
   }
@@ -63,6 +70,15 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Hide scrollbars cleanly for horizontal editorial sliders */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -79,11 +95,11 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(212, 175, 55, 0.16) 50%,
+    rgba(223, 192, 123, 0.22) 50%,
     transparent 100%
   );
   background-size: 200% 100%;
-  animation: gold-shimmer 5s ease-in-out infinite;
+  animation: gold-shimmer 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

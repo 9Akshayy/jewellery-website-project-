@@ -169,6 +169,79 @@ export const EXTRA_NAV_CATEGORIES: { name: string; slug: string }[] = [
   { name: "Mini Mangalsutras", slug: "mini-mangalsutras" },
 ];
 
+/**
+ * Editable "Shop by Bond" slider configuration.
+ * Temporary labels provided for initial launch — update `name`, `caption`, or `href` here
+ * once the client finalizes the wording without changing any slider component code.
+ */
+export interface ShopByBondItem {
+  id: string;
+  name: string;
+  caption: string;
+  href: string;
+  imageUrl: string;
+  shape: "arch" | "pill" | "soft";
+}
+
+export const SHOP_BY_BOND: ShopByBondItem[] = [
+  {
+    id: "mom",
+    name: "Mom",
+    caption: "Timeless pearl & heirloom drops",
+    href: "/category/earrings",
+    imageUrl: "/sections/bond-mom.jpg",
+    shape: "arch",
+  },
+  {
+    id: "dad",
+    name: "Dad",
+    caption: "Architectural chains & classics",
+    href: "/category/him-chains",
+    imageUrl: "/sections/bond-dad.jpg",
+    shape: "pill",
+  },
+  {
+    id: "bro",
+    name: "Bro",
+    caption: "Sculpted cuffs & daily bands",
+    href: "/category/him-bracelets",
+    imageUrl: "/sections/bracelet-cuff.jpg",
+    shape: "soft",
+  },
+  {
+    id: "sis",
+    name: "Sis",
+    caption: "Layered chains & luminous charms",
+    href: "/category/necklaces",
+    imageUrl: "/sections/bond-sis.jpg",
+    shape: "arch",
+  },
+  {
+    id: "friends",
+    name: "Friends",
+    caption: "Everyday hoops & bright keepsakes",
+    href: `/category/${encodeURIComponent("gifts-under-₹2000")}`,
+    imageUrl: "/sections/bond-friends.jpg",
+    shape: "pill",
+  },
+  {
+    id: "wife",
+    name: "Wife",
+    caption: "Modern heritage & solitaire grace",
+    href: "/category/her",
+    imageUrl: "/sections/hero-model-her.jpg",
+    shape: "arch",
+  },
+  {
+    id: "husband",
+    name: "Husband",
+    caption: "Signet rings & refined gold links",
+    href: "/category/him",
+    imageUrl: "/sections/hero-model-him.jpg",
+    shape: "soft",
+  },
+];
+
 async function fetchByCategoryNames(
   categories: Category[],
   names: string[],

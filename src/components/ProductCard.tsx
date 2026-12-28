@@ -5,17 +5,21 @@ import { imgAttrs } from "../wix/media";
 import type { ProductSummary } from "../wix/storefront/types";
 import QuickAdd from "./storefront/QuickAdd";
 
+/**
+ * Seamless, borderless product card — clean studio photography with soft rounded edges
+ * and refined typography floating directly on the section surface.
+ */
 export default function ProductCard({ product: p }: { product: ProductSummary }) {
   const hasImage = Boolean(p.imageUrl);
   const hasHover = Boolean(p.hoverImageUrl && p.hoverImageUrl !== p.imageUrl);
 
   return (
-    <div className="group relative flex flex-col border border-border/75 bg-background p-3 transition-all duration-300 hover:border-[var(--color-gold)]/55 hover:shadow-[0_14px_34px_-22px_rgba(23,20,18,0.28)]">
+    <div className="group relative flex flex-col transition-transform duration-300 hover:-translate-y-0.5">
       <Link
         href={`/products/${encodeURIComponent(p.slug)}`}
-        className="flex flex-1 flex-col min-w-0"
+        className="flex min-w-0 flex-1 flex-col"
       >
-        <div className="relative aspect-square w-full overflow-hidden bg-secondary">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#efe7da]/75">
           {hasImage ? (
             <>
               <img
@@ -34,17 +38,17 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
               )}
             </>
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-secondary text-xs tracking-widest text-muted-foreground uppercase">
+            <div className="flex h-full w-full items-center justify-center bg-[#efe7da] text-xs tracking-widest text-muted-foreground uppercase">
               Niara Jewels
             </div>
           )}
 
           {p.ribbons.length > 0 && (
-            <div className="pointer-events-none absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+            <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
               {p.ribbons.map((ribbon) => (
                 <span
                   key={ribbon}
-                  className="rounded-control bg-background/94 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase shadow-xs backdrop-blur-xs"
+                  className="rounded-full bg-[#16362c]/88 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.14em] text-[#fbf7f0] uppercase backdrop-blur-xs"
                 >
                   {ribbon}
                 </span>
@@ -53,21 +57,21 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
           )}
         </div>
 
-        <div className="mt-3.5 flex flex-1 flex-col gap-1.5 min-w-0">
-          <h3 className="min-w-0 break-words font-display text-[1.125rem] leading-snug font-medium text-foreground transition-colors group-hover:text-[var(--color-gold)]">
+        <div className="mt-3.5 flex min-w-0 flex-1 flex-col gap-1 px-0.5">
+          <h3 className="min-w-0 break-words font-display text-[1.15rem] leading-snug font-medium text-foreground transition-colors group-hover:text-[var(--color-gold)]">
             {p.name}
           </h3>
 
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm tabular-nums">
             {p.fromPrice ? (
-              <span className="font-medium text-foreground">From {p.price}</span>
+              <span className="font-semibold text-foreground">From {p.price}</span>
             ) : p.price !== p.maxPrice ? (
-              <span className="font-medium text-foreground">
+              <span className="font-semibold text-foreground">
                 {p.price} – {p.maxPrice}
               </span>
             ) : (
               <>
-                <span className="font-medium text-foreground">{p.price}</span>
+                <span className="font-semibold text-foreground">{p.price}</span>
                 {p.compareAtPrice && (
                   <span className="text-xs text-muted-foreground">
                     was <span className="line-through">{p.compareAtPrice}</span>
@@ -86,13 +90,13 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
             </p>
           )}
 
-          <div className="mt-1 min-h-[20px]">
+          <div className="mt-0.5 min-h-[18px]">
             {p.swatches.length > 0 ? (
               <div className="flex items-center gap-1.5" aria-label="Available finishes">
                 {p.swatches.map((hex) => (
                   <span
                     key={hex}
-                    className="h-3.5 w-3.5 rounded-full border border-foreground/20"
+                    className="h-3 w-3 rounded-full ring-1 ring-foreground/20 ring-offset-1 ring-offset-transparent"
                     style={{ backgroundColor: hex }}
                   />
                 ))}

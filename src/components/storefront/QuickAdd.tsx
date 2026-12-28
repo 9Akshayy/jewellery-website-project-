@@ -32,7 +32,7 @@ export default function QuickAdd({ product }: { product: ProductSummary }) {
   );
 }
 
-const control = "w-full rounded-control border border-foreground py-2 text-center text-sm font-medium transition-colors hover:bg-foreground hover:text-background disabled:opacity-50";
+const control = "w-full rounded-full bg-[#e6efe9] px-4 py-2 text-center text-[11.5px] font-semibold tracking-[0.12em] text-[#16362c] uppercase transition-colors hover:bg-[#16362c] hover:text-[#fbf7f0] disabled:opacity-50";
 
 function QuickAddControl({ product }: { product: ProductSummary }) {
   const { addToCart, pendingProductId } = useCart();

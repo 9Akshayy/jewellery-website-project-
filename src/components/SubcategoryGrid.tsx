@@ -6,24 +6,35 @@ interface SubcategoryGridProps {
   eyebrowPrefix?: string;
   activeSlug?: string;
   variant?: "showcase" | "compact";
+  shape?: "arch" | "rounded" | "mixed";
 }
 
 /**
- * Reusable editorial card grid for HER (5 subcategories) and HIM (4 subcategories).
- * Highlights items marked with `comingSoon` using a champagne-gold badge.
+ * Borderless editorial subcategory grid with graceful arch / pill / rounded imagery
+ * (replaces repetitive square boxes for a softer luxury jewellery aesthetic).
  */
 export default function SubcategoryGrid({
   items,
   eyebrowPrefix = "",
   activeSlug,
   variant = "showcase",
+  shape = "mixed",
 }: SubcategoryGridProps) {
   const colsClass =
     items.length >= 5
-      ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+      ? "grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5"
       : items.length === 3
-        ? "grid grid-cols-1 gap-4 sm:grid-cols-3"
-        : "grid grid-cols-2 gap-4 lg:grid-cols-4";
+        ? "grid grid-cols-1 gap-6 sm:grid-cols-3"
+        : "grid grid-cols-2 gap-5 lg:grid-cols-4";
+
+  const getShapeClass = (idx: number) => {
+    if (shape === "arch") return "rounded-t-full rounded-b-2xl aspect-[4/5]";
+    if (shape === "rounded") return "rounded-[1.75rem] aspect-[5/4]";
+    // Mixed organic rhythm: alternates arch and soft-rounded silhouettes
+    return idx % 2 === 0
+      ? "rounded-t-full rounded-b-2xl aspect-[4/5]"
+      : "rounded-[2.25rem] aspect-[4/5]";
+  };
 
   if (variant === "compact") {
     const compactCols =
@@ -41,29 +52,32 @@ export default function SubcategoryGrid({
             <Link
               key={sub.name}
               href={sub.href}
-              className={`group relative flex items-center gap-3 border p-2.5 transition-colors ${
+              className={`group relative flex items-center gap-3 rounded-full p-2 pr-4 transition-colors ${
                 isActive
-                  ? "border-primary bg-secondary"
-                  : "border-border/80 bg-background hover:border-[var(--color-gold)]"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary/75 text-foreground hover:bg-[var(--color-emerald-soft)]"
               }`}
             >
               <img
                 src={sub.imageUrl}
                 alt={`${eyebrowPrefix}${sub.name}`}
-                className="h-14 w-14 shrink-0 object-cover brightness-105"
+                className="h-12 w-12 shrink-0 rounded-full object-cover"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <p className="font-display text-base leading-snug font-medium text-foreground group-hover:text-[var(--color-gold)]">
-                    {sub.name}
-                  </p>
-                  {sub.comingSoon && (
-                    <span className="inline-flex items-center rounded-full border border-[var(--color-gold)]/50 bg-[var(--color-gold-soft)] px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-foreground uppercase">
-                      Coming Soon
-                    </span>
-                  )}
-                </div>
-                <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{sub.subtitle}</p>
+                <p
+                  className={`truncate font-display text-base leading-snug font-medium ${
+                    isActive ? "text-primary-foreground" : "text-foreground group-hover:text-[var(--color-gold)]"
+                  }`}
+                >
+                  {sub.name}
+                </p>
+                <p
+                  className={`truncate text-[10.5px] ${
+                    isActive ? "text-primary-foreground/80" : "text-muted-foreground"
+                  }`}
+                >
+                  {sub.subtitle}
+                </p>
               </div>
             </Link>
           );
@@ -74,35 +88,31 @@ export default function SubcategoryGrid({
 
   return (
     <div className={colsClass}>
-      {items.map((sub) => (
+      {items.map((sub, idx) => (
         <Link
           key={sub.name}
           href={sub.href}
-          className="group relative flex flex-col overflow-hidden border border-border/85 bg-background p-3 transition-all duration-300 hover:border-[var(--color-gold)] hover:shadow-[0_14px_34px_-22px_rgba(23,20,18,0.22)]"
+          className="group relative flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
         >
-          <div className="relative aspect-square w-full overflow-hidden bg-secondary">
+          <div className={`relative w-full overflow-hidden bg-secondary/70 ${getShapeClass(idx)}`}>
             <img
               src={sub.imageUrl}
               alt={`${eyebrowPrefix}${sub.name}`}
               loading="lazy"
-              className="h-full w-full object-cover brightness-105 transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
             {sub.comingSoon && (
-              <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/70 bg-background/95 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.14em] text-[var(--color-gold)] uppercase shadow-xs backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true" />
+              <span className="absolute top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#16362c]/90 px-3 py-1 text-[9.5px] font-semibold tracking-[0.14em] text-[#dfc07b] uppercase shadow-xs backdrop-blur-xs">
                 Coming Soon
               </span>
             )}
           </div>
-          <div className="mt-3 flex items-start justify-between gap-2">
-            <h3 className="font-display text-lg leading-snug font-medium text-foreground group-hover:text-[var(--color-gold)] sm:text-xl">
-              {sub.name}
-            </h3>
-            <span className="shrink-0 pt-0.5 text-[11px] font-medium text-muted-foreground group-hover:text-foreground">
-              {sub.comingSoon ? "Preview →" : "Shop →"}
-            </span>
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{sub.subtitle}</p>
+          <h3 className="mt-3.5 font-display text-lg leading-snug font-medium text-foreground transition-colors group-hover:text-[var(--color-gold)] sm:text-xl">
+            {sub.name}
+          </h3>
+          <p className="mt-0.5 max-w-[22ch] text-xs leading-relaxed text-muted-foreground">
+            {sub.subtitle}
+          </p>
         </Link>
       ))}
     </div>
