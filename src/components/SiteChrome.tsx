@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import BrandLogo from "./BrandLogo";
 import HeaderSearchBar from "./HeaderSearchBar";
 import JewelryConciergeChat from "./JewelryConciergeChat";
+import SiteFooter from "./SiteFooter";
 import CartButton from "./storefront/CartButton";
 import CartDrawer from "./storefront/CartDrawer";
 
@@ -256,67 +257,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
       <main className="flex-1">{children}</main>
 
-      {/* Midnight Sapphire-Slate Footer */}
-      <footer className="bg-[#0e1b2b] text-[#e9eef4]">
-        <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-4">
-            <div className="inline-block rounded-2xl bg-[#f7f8fa] px-4 py-2.5">
-              <BrandLogo href="" showTagline />
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#c6d0dc]">
-              Modern fine jewellery crafted exclusively in hallmarked 925 sterling silver —
-              sculpted silhouettes for HIM, HER, and effortless gifting under ₹1,999.
-            </p>
-            <p className="text-xs tracking-[0.16em] text-[#cdd7e3] uppercase">
-              925 Sterling Silver · Free Insured Delivery
-            </p>
-          </div>
-
-          <div className="space-y-3 md:col-span-3">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
-              HER · Silver
-            </h2>
-            <ul className="space-y-2 text-sm text-[#c6d0dc]">
-              <li><Link href="/category/rings" className="hover:text-white">Rings</Link></li>
-              <li><Link href="/category/earrings" className="hover:text-white">Earrings</Link></li>
-              <li><Link href="/category/necklaces" className="hover:text-white">Chains &amp; Necklaces</Link></li>
-              <li><Link href="/category/mini-mangalsutras" className="hover:text-white">Mini Mangalsutras</Link></li>
-              <li><Link href="/category/bracelets" className="hover:text-white">Bracelets</Link></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3 md:col-span-2">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
-              HIM · Silver
-            </h2>
-            <ul className="space-y-2 text-sm text-[#c6d0dc]">
-              <li><Link href="/category/him-chains" className="hover:text-white">Chains</Link></li>
-              <li><Link href="/category/him-rings" className="hover:text-white">Rings</Link></li>
-              <li><Link href="/category/him-ear-studs" className="hover:text-white">Ear Studs</Link></li>
-              <li><Link href="/category/him-bracelets" className="hover:text-white">Bracelets</Link></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3 md:col-span-3">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
-              Gifting &amp; Search
-            </h2>
-            <ul className="space-y-2 text-sm text-[#c6d0dc]">
-              <li><Link href="/category/gifts-under-1999" className="hover:text-white">Gifts Under ₹1,999</Link></li>
-              <li><Link href="/category/coming-soon" className="hover:text-white">Coming Soon</Link></li>
-              <li><Link href="/search" className="hover:text-white">Search Silver Jewellery</Link></li>
-              <li><Link href="/category/her" className="hover:text-white">Shop for Her</Link></li>
-              <li><Link href="/category/him" className="hover:text-white">Shop for Him</Link></li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#aeb9c7] sm:px-8">
-            <span>© 2026 Niara Jewels. All rights reserved.</span>
-            <span>925 Sterling Silver · Prices in INR (₹)</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
