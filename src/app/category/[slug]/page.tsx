@@ -82,9 +82,21 @@ async function CategoryLoader({ slug }: { slug: string }) {
     products = await virtual.matchProducts(categories).catch(() => []);
   }
 
+  const SILVER_CATEGORY_BANNERS: Record<string, string> = {
+    rings: "/sections/silver-rings.jpg",
+    earrings: "/sections/silver-her.jpg",
+    necklaces: "/sections/silver-hero-2.jpg",
+    bracelets: "/sections/silver-gifts.jpg",
+    bestsellers: "/sections/silver-hero-1.jpg",
+    "new-arrivals": "/sections/silver-coming-soon.jpg",
+    "gifts-under-₹2000": "/sections/silver-gifts.jpg",
+    "gifts-under-₹1999": "/sections/silver-gifts.jpg",
+    "gifts-under-1999": "/sections/silver-gifts.jpg",
+  };
   const displayTitle = category ? category.name : virtual!.name;
   const displayDesc = category ? category.description : virtual!.description;
-  const displayImage = category ? category.imageUrl : virtual!.imageUrl;
+  const displayImage =
+    SILVER_CATEGORY_BANNERS[key] ?? (category ? "/sections/silver-hero-1.jpg" : virtual!.imageUrl);
   const displayEyebrow = virtual ? virtual.eyebrow : "Curated Category";
   const crumbs = category ? category.breadcrumbs : virtual!.breadcrumbs ?? [];
   const isHimSection = key === "him" || key.startsWith("him-");

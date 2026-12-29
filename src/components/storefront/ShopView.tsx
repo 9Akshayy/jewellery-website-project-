@@ -19,11 +19,12 @@ export default function ShopView(props: {
 }) {
   const shop = useShop(
     props.activeVirtualSlug
-      ? { initialProducts: props.initialProducts, initialCategories: props.initialCategories }
+      ? { initialProducts: props.initialProducts, initialCategories: props.initialCategories, pageSize: 100 }
       : {
           initialProducts: props.initialProducts,
           initialCategories: props.initialCategories,
           initialCategoryId: props.initialCategoryId,
+          pageSize: 100,
         }
   );
   const {
@@ -102,16 +103,16 @@ export default function ShopView(props: {
 
       {isVirtual ? (
         virtualProducts.length === 0 ? (
-          <div className="border border-border bg-secondary/40 p-12 text-center">
-            <p className="font-display text-2xl text-foreground">No pieces in this edit yet</p>
+          <div className="rounded-2xl bg-secondary/45 p-12 text-center">
+            <p className="font-display text-2xl text-foreground">New 925 silver pieces arriving soon</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Explore the full collection to browse all handcrafted designs.
+              Only verified pure sterling silver designs are shown here. Check back soon as new pieces are added.
             </p>
             <Link
               href="/shop"
               className="mt-5 inline-block rounded-control bg-primary px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase hover:opacity-90"
             >
-              Browse all designs
+              Browse available silver
             </Link>
           </div>
         ) : (
@@ -122,7 +123,7 @@ export default function ShopView(props: {
           </div>
         )
       ) : (
-        <FilterPanel shop={shop}>
+        <FilterPanel shop={shop} displayCount={visibleProducts?.length}>
           {error ? (
             <div className="border border-border bg-secondary/40 p-10 text-center">
               <p className="font-display text-2xl text-foreground">Unable to load designs right now</p>
@@ -166,15 +167,15 @@ export default function ShopView(props: {
                 </>
               ) : (
                 <>
-                  <p className="font-display text-2xl text-foreground">No pieces in this edit yet</p>
+                  <p className="font-display text-2xl text-foreground">New 925 silver pieces arriving soon</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Explore the full collection to browse all handcrafted designs.
+                    Only verified pure sterling silver designs are shown here. Explore our currently available silver pieces.
                   </p>
                   <Link
                     href="/shop"
                     className="mt-5 inline-block rounded-control bg-primary px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase hover:opacity-90"
                   >
-                    Browse all designs
+                    Browse available silver
                   </Link>
                 </>
               )}

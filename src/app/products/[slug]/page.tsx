@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
   const product = await fetchProductBySlug(decoded).catch(() => null);
-  if (!product) {
+  if (!product || !isSilverProduct(product)) {
     return { title: "Piece Not Found" };
   }
   return {
@@ -72,7 +72,7 @@ async function ProductLoader({ slug }: { slug: string }) {
   await connection();
   const decoded = decodeURIComponent(slug);
   const product = await fetchProductBySlug(decoded).catch(() => null);
-  if (!product) {
+  if (!product || !isSilverProduct(product)) {
     notFound();
   }
   const { frequentlyBoughtWith, youMayAlsoLike } = await fetchRecommendations(product);

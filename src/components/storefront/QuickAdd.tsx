@@ -33,7 +33,7 @@ export default function QuickAdd({ product }: { product: ProductSummary }) {
   );
 }
 
-const control = "w-full rounded-full bg-[#e6efe9] px-4 py-2 text-center text-[11.5px] font-semibold tracking-[0.12em] text-[#16362c] uppercase transition-colors hover:bg-[#16362c] hover:text-[#fbf7f0] disabled:opacity-50";
+const control = "w-full rounded-full bg-[#e7eef5] px-4 py-2 text-center text-[11.5px] font-semibold tracking-[0.12em] text-[#0e1b2b] uppercase transition-colors hover:bg-[#0e1b2b] hover:text-[#f8fafc] disabled:opacity-50";
 
 function QuickAddControl({ product }: { product: ProductSummary }) {
   const { addToCart, pendingProductId } = useCart();

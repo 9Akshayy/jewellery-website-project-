@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { VIRTUAL_COLLECTIONS, isVisibleStoreCategory } from "../../../lib/curated-collections";
+import { isSilverProduct } from "../../../lib/silver-utils";
 import { fetchCategories, searchCatalog } from "../../../wix/storefront/catalog";
 import type { Category, ProductSummary } from "../../../wix/storefront/types";
 
@@ -14,7 +15,7 @@ const CATEGORY_PATTERNS: { key: string; regex: RegExp; isVirtual?: boolean }[] =
   { key: "him-ear-studs", regex: /\b(him.*stud|ear\s*studs?)\b/i, isVirtual: true },
   { key: "him", regex: /\b(him|men|mens|men's|boyfriend|husband)\b/i, isVirtual: true },
   { key: "her", regex: /\b(her|women|womens|women's|wife|girlfriend)\b/i, isVirtual: true },
-  { key: "gifts under ₹2,000", regex: /\b(gift|gifts|budget|affordable|2000|2,000)\b/i },
+  { key: "gifts-under-1999", regex: /\b(gift|gifts|budget|affordable|1999|1,999|2000|2,000)\b/i, isVirtual: true },
   { key: "new arrivals", regex: /\b(new|latest|arrivals|fresh|just unboxed)\b/i },
   { key: "bestsellers", regex: /\b(best\s*seller|bestsellers|popular|iconic|signature|top)\b/i },
   { key: "earrings", regex: /\b(earring|earrings|hoop|hoops|stud|studs|huggie|huggies|chandbali|jhumka)\b/i },
@@ -132,10 +133,10 @@ export async function POST(req: Request) {
     let products: ProductSummary[] = [];
 
     if (matchedVirtual) {
-      products = (await matchedVirtual.matchProducts(rawCategories).catch(() => [])).slice(0, 4);
+      products = (await matchedVirtual.matchProducts(rawCategories).catch(() => [])).filter(isSilverProduct).slice(0, 4);
     } else if (!directFaq || matchedCategory || matchedKeyword || minPrice !== undefined || maxPrice !== undefined) {
       const firstTry = await searchCatalog({
-        limit: 4,
+        limit: 48,
         categoryId: matchedCategory?.id ?? undefined,
         minPrice,
         maxPrice,
@@ -143,26 +144,26 @@ export async function POST(req: Request) {
         search: matchedKeyword,
       }).catch(() => ({ products: [] as ProductSummary[] }));
 
-      products = firstTry.products;
+      products = firstTry.products.filter(isSilverProduct).slice(0, 4);
 
       if (products.length === 0 && (matchedKeyword || matchedCategory)) {
         const fallbackTry = await searchCatalog({
-          limit: 4,
+          limit: 48,
           categoryId: matchedCategory?.id ?? undefined,
           minPrice,
           maxPrice,
           sort,
         }).catch(() => ({ products: [] as ProductSummary[] }));
-        products = fallbackTry.products;
+        products = fallbackTry.products.filter(isSilverProduct).slice(0, 4);
       }
 
       if (products.length === 0 && !directFaq) {
         const bestCat = byName.get("bestsellers");
         const bestTry = await searchCatalog({
-          limit: 4,
+          limit: 48,
           categoryId: bestCat?.id ?? undefined,
         }).catch(() => ({ products: [] as ProductSummary[] }));
-        products = bestTry.products;
+        products = bestTry.products.filter(isSilverProduct).slice(0, 4);
       }
     }
 
@@ -182,8 +183,8 @@ export async function POST(req: Request) {
       links.push({ label: "Shop for Her", href: "/category/her" });
       links.push({ label: "Shop for Him", href: "/category/him" });
       links.push({
-        label: "Gifts Under ₹2,000",
-        href: `/category/${encodeURIComponent("gifts-under-₹2000")}`,
+        label: "Gifts Under ₹1,999",
+        href: "/category/gifts-under-1999",
       });
     }
 
@@ -200,7 +201,7 @@ export async function POST(req: Request) {
         reply = `Here are pieces priced under ₹${maxPrice.toLocaleString("en-IN")} available right now:`;
       } else if (products.length > 0) {
         reply =
-          "Here are signature selections from Niara Jewels — tap any piece to choose finishes, sizing, or add to bag:";
+          "Here are our verified pure 925 sterling silver selections — tap any piece to add directly to your cart:";
       } else {
         reply =
           "I couldn't find an exact match for that filter, though you can explore our collections below.";

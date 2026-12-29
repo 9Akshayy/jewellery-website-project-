@@ -48,7 +48,7 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
               {p.ribbons.map((ribbon) => (
                 <span
                   key={ribbon}
-                  className="rounded-full bg-[#16362c]/88 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.14em] text-[#fbf7f0] uppercase backdrop-blur-xs"
+                  className="rounded-full bg-[#0e1b2b]/88 px-2.5 py-0.5 text-[9.5px] font-semibold tracking-[0.14em] text-[#f8fafc] uppercase backdrop-blur-xs"
                 >
                   {ribbon}
                 </span>

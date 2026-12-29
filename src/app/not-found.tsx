@@ -8,7 +8,7 @@ export default function NotFound() {
         We couldn&apos;t find that piece or page
       </h1>
       <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-        Return to the Niara Jewels catalog to explore all 44 handcrafted designs.
+        Return to the Niara Jewels catalog to explore our verified 925 sterling silver collection.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <Link

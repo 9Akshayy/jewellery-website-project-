@@ -6,9 +6,19 @@ export function isSizeOptionName(name: string): boolean {
 }
 
 /**
- * Excludes explicitly gold, rose-gold, vermeil, diamond, and removed anklet/payal products
- * so homepage advertising, HIM/HER collections, Gifts Under ₹1,999, and Coming Soon remain
- * strictly 925 sterling silver jewellery only.
+ * Explicit allowlist of Wix catalog products whose hosted photographs are verified silver.
+ * All other legacy Wix products currently use yellow-gold, rose-gold, or diamond imagery/copy
+ * and are hidden across the storefront until replaced with true 925 silver photography in
+ * Wix Stores Admin.
+ */
+export const VERIFIED_SILVER_SLUGS = new Set([
+  "shreya-marquise-link-wristlet",
+  "amara-hinged-sculptural-cuff",
+]);
+
+/**
+ * Excludes explicitly gold, rose-gold, vermeil, diamond, and removed anklet/payal products,
+ * plus any unverified legacy gold-photo Wix catalog entries.
  */
 const EXCLUDED_NON_SILVER_REGEX =
   /\b(gold|vermeil|diamond|lab\s*diamond|rose\s*gold|yellow\s*gold|anklet|payal)\b/i;
@@ -23,7 +33,15 @@ export function isGoldOrDiamondProduct(
 export function isSilverProduct(
   p: Pick<ProductSummary, "name" | "slug">
 ): boolean {
-  return !isGoldOrDiamondProduct(p);
+  if (isGoldOrDiamondProduct(p)) return false;
+  return VERIFIED_SILVER_SLUGS.has(p.slug.toLowerCase());
+}
+
+/** Detects filter choices that reference gold, vermeil, diamond, or non-silver plating names. */
+export function isExcludedMetalChoice(name: string): boolean {
+  return /\b(gold|vermeil|diamond|platinum|rhodium\s*white\s*gold|rose\s*gold|yellow\s*gold)\b/i.test(
+    name
+  );
 }
 
 /** Parses formatted INR strings like "₹1,990.00" or "₹1,590" into a numeric amount. */

@@ -14,6 +14,7 @@
 // owns that. Styled from the @theme tokens.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SORTS, type ShopFilters, type UseShop } from "../../hooks/storefront/useShop";
+import { isExcludedMetalChoice, isSizeOptionName } from "../../lib/silver-utils";
 import type { CatalogSort } from "../../wix/storefront/catalog";
 
 interface Draft {
@@ -37,7 +38,16 @@ function validPricePair(min: string, max: string): boolean {
   return true;
 }
 
-export default function FilterPanel({ shop, children }: { shop: UseShop; children?: ReactNode }) {
+export default function FilterPanel({
+  shop,
+  displayCount,
+  children,
+}: {
+  shop: UseShop;
+  /** Filtered visible silver product count (avoids showing raw unfiltered Wix catalog totals). */
+  displayCount?: number;
+  children?: ReactNode;
+}) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [staged, setStaged] = useState<Draft>(() => draftFrom(shop));
   const panelRef = useRef<HTMLElement>(null);
@@ -86,7 +96,11 @@ export default function FilterPanel({ shop, children }: { shop: UseShop; childre
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {shop.total != null ? `${shop.total} ${shop.total === 1 ? "product" : "products"}` : ""}
+          {displayCount != null
+            ? `${displayCount} ${displayCount === 1 ? "product" : "products"}`
+            : shop.total != null
+              ? `${shop.total} ${shop.total === 1 ? "product" : "products"}`
+              : ""}
         </p>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setSheetOpen(true)} className="rounded-md border border-border px-3 py-1.5 text-sm md:hidden">
@@ -174,7 +188,14 @@ function Groups({ shop, draft, onChange, immediate = false }: { shop: UseShop; d
           In stock only
         </label>
       </Group>
-      {shop.facets.map((facet) => (
+      {shop.facets
+        .filter((facet) => !isSizeOptionName(facet.name))
+        .map((facet) => ({
+          ...facet,
+          choices: facet.choices.filter((c) => !isExcludedMetalChoice(c.name)),
+        }))
+        .filter((facet) => facet.choices.length > 0)
+        .map((facet) => (
         <Group key={facet.id} title={facet.name} count={facet.choices.filter((c) => draft.choiceIds.includes(c.id)).length}>
           <div className="flex flex-wrap gap-1.5">
             {facet.choices.map((c) => {
