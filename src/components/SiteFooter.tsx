@@ -4,6 +4,14 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import BrandLogo from "./BrandLogo";
 
+const SHOP_LINKS = [
+  { label: "Shop All", href: "/shop" },
+  { label: "Rings", href: "/category/rings" },
+  { label: "Earrings", href: "/category/earrings" },
+  { label: "Necklaces", href: "/category/necklaces" },
+  { label: "Bracelets", href: "/category/bracelets" },
+];
+
 const CUSTOMER_CARE_LINKS = [
   { label: "Contact Us", href: "/customer-care/contact-us" },
   { label: "About Us", href: "/customer-care/about-us" },
@@ -112,10 +120,10 @@ export default function SiteFooter() {
 
   return (
     <footer className="bg-[#0e1b2b] text-[#e9eef4]">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 sm:px-8 md:grid-cols-12 lg:gap-12 lg:py-16">
+      <div className="mx-auto grid max-w-[1440px] gap-9 px-4 py-10 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-12">
         {/* Brand Description & Social Media */}
-        <div className="space-y-5 md:col-span-4">
-          <div className="inline-block rounded-2xl bg-[#f7f8fa] px-4 py-2.5">
+        <div className="space-y-4 lg:col-span-3">
+          <div className="inline-block rounded-2xl bg-[#f7f8fa] px-4 py-2">
             <BrandLogo href="" showTagline />
           </div>
 
@@ -123,7 +131,7 @@ export default function SiteFooter() {
             Hallmarked 925 sterling silver jewellery crafted for timeless everyday grace and lasting shine.
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Social media">
+          <div className="flex flex-wrap items-center gap-2" aria-label="Social media">
             {SOCIAL_LINKS.map((item) => (
               <a
                 key={item.name}
@@ -139,27 +147,47 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* Customer Care Links */}
-        <nav aria-label="Customer Care" className="space-y-4 md:col-span-4">
-          <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
-            Customer Care
-          </h2>
-          <ul className="grid grid-cols-1 gap-x-6 gap-y-0.5 text-sm text-[#c6d0dc] sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-            {CUSTOMER_CARE_LINKS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-[38px] items-center transition-colors hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* Shop & Customer Care — Always Aligned Side by Side */}
+        <div className="grid grid-cols-2 gap-6 sm:gap-10 lg:col-span-5">
+          <nav aria-label="Shop" className="space-y-3">
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
+              Shop
+            </h2>
+            <ul className="space-y-1 text-sm text-[#c6d0dc]">
+              {SHOP_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[32px] items-center transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Customer Care" className="space-y-3">
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
+              Customer Care
+            </h2>
+            <ul className="space-y-1 text-sm text-[#c6d0dc]">
+              {CUSTOMER_CARE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[32px] items-center transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
         {/* Newsletter Subscription */}
-        <div className="space-y-4 md:col-span-4">
+        <div className="space-y-3 lg:col-span-4">
           <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
             Newsletter
           </h2>
@@ -167,7 +195,7 @@ export default function SiteFooter() {
             Receive private previews of new 925 silver editions and styling notes.
           </p>
 
-          <form onSubmit={handleSubscribe} noValidate className="space-y-2.5">
+          <form onSubmit={handleSubscribe} noValidate className="space-y-2">
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <label htmlFor="footer-newsletter-email" className="sr-only">
                 Email address
@@ -216,7 +244,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 pt-5 pb-24 text-xs text-[#aeb9c7] sm:flex-row sm:items-center sm:px-8 sm:pr-48 sm:pb-5">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 pt-4 pb-20 text-xs text-[#aeb9c7] sm:flex-row sm:items-center sm:px-8 sm:pr-48 sm:pb-4">
           <span>© 2026 Niara Jewels. All rights reserved.</span>
           <span>925 Sterling Silver · Prices in INR (₹)</span>
         </div>
