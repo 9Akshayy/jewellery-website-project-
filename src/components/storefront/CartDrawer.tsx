@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "../../hooks/storefront/useCart";
 import type { CartLine } from "../../wix/storefront/types";
+import { isBlockedImageUrl } from "../../lib/silver-utils";
 import {
   DELIVERY_ADDRESS_STORAGE_KEY,
   type SavedDeliveryAddress,
@@ -103,7 +104,7 @@ export default function CartDrawer() {
             const atMax = line.availableQuantity !== null && line.quantity >= line.availableQuantity;
             return (
               <div className="mb-6 flex gap-4" key={line.lineItemId}>
-                {line.imageUrl ? (
+                {line.imageUrl && !isBlockedImageUrl(line.imageUrl) ? (
                   <img
                     src={line.imageUrl}
                     alt=""

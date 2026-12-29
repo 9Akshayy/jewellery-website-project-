@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { imgAttrs } from "../wix/media";
+import { isBlockedImageUrl } from "../lib/silver-utils";
 import type { ProductSummary } from "../wix/storefront/types";
 import QuickAdd from "./storefront/QuickAdd";
 
@@ -10,8 +11,12 @@ import QuickAdd from "./storefront/QuickAdd";
  * and refined typography floating directly on the section surface.
  */
 export default function ProductCard({ product: p }: { product: ProductSummary }) {
-  const hasImage = Boolean(p.imageUrl);
-  const hasHover = Boolean(p.hoverImageUrl && p.hoverImageUrl !== p.imageUrl);
+  const hasImage = Boolean(p.imageUrl && !isBlockedImageUrl(p.imageUrl));
+  const hasHover = Boolean(
+    p.hoverImageUrl &&
+      p.hoverImageUrl !== p.imageUrl &&
+      !isBlockedImageUrl(p.hoverImageUrl)
+  );
 
   return (
     <div className="group relative flex flex-col transition-transform duration-300 hover:-translate-y-0.5">

@@ -5,16 +5,20 @@ export function isSizeOptionName(name: string): boolean {
   return /\b(size|ring\s*size|chain\s*length|length|wrist|fit|bangle\s*size)\b/i.test(name);
 }
 
+/** Blocked Wix image IDs explicitly requested to be removed across the entire website. */
+const BLOCKED_IMAGE_PATTERN = /5f827d3fe88949b7bd6bbb62eeb35b02/i;
+
+export function isBlockedImageUrl(url?: string | null): boolean {
+  return Boolean(url && BLOCKED_IMAGE_PATTERN.test(url));
+}
+
 /**
  * Explicit allowlist of Wix catalog products whose hosted photographs are verified silver.
- * All other legacy Wix products currently use yellow-gold, rose-gold, or diamond imagery/copy
- * and are hidden across the storefront until replaced with true 925 silver photography in
- * Wix Stores Admin.
+ * Currently empty because the 27 gold/rose-gold products and the duplicate tennis-bracelet
+ * image (5f827d3fe88949b7bd6bbb62eeb35b02) were explicitly removed.
+ * Add new Wix product slugs here once verified 925 silver photos are uploaded in Wix Admin.
  */
-export const VERIFIED_SILVER_SLUGS = new Set([
-  "shreya-marquise-link-wristlet",
-  "amara-hinged-sculptural-cuff",
-]);
+export const VERIFIED_SILVER_SLUGS = new Set<string>();
 
 /**
  * Excludes explicitly gold, rose-gold, vermeil, diamond, and removed anklet/payal products,
