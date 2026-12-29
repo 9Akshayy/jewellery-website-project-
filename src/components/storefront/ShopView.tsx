@@ -6,6 +6,7 @@ import {
   EXTRA_NAV_CATEGORIES,
   isVisibleStoreCategory,
 } from "../../lib/curated-collections";
+import { isSilverProduct } from "../../lib/silver-utils";
 import FilterPanel from "./FilterPanel";
 import ProductCard from "../ProductCard";
 import type { Category, ProductSummary } from "../../wix/storefront/types";
@@ -40,10 +41,11 @@ export default function ShopView(props: {
   } = shop;
 
   const isVirtual = Boolean(props.activeVirtualSlug);
-  const virtualProducts = props.initialProducts ?? [];
+  const virtualProducts = (props.initialProducts ?? []).filter(isSilverProduct);
+  const visibleProducts = products ? products.filter(isSilverProduct) : null;
 
   const visibleCategories = categories
-    .filter(isVisibleStoreCategory)
+    .filter((c) => isVisibleStoreCategory(c) && !/gifts-under-₹2000/i.test(c.slug))
     .sort((a, b) => (a.index ?? 0) - (b.index ?? 0) || a.name.localeCompare(b.name));
 
   const existingSlugs = new Set(visibleCategories.map((c) => c.slug.toLowerCase()));
@@ -133,7 +135,7 @@ export default function ShopView(props: {
                 Try again
               </button>
             </div>
-          ) : products === null ? (
+          ) : visibleProducts === null ? (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, idx) => (
                 <div key={idx} className="animate-pulse border border-border/60 bg-background p-3">
@@ -144,7 +146,7 @@ export default function ShopView(props: {
                 </div>
               ))}
             </div>
-          ) : products.length === 0 ? (
+          ) : visibleProducts.length === 0 ? (
             <div className="border border-border bg-secondary/40 p-12 text-center">
               {hasActiveFilters ? (
                 <>
@@ -185,7 +187,7 @@ export default function ShopView(props: {
                   loading ? "opacity-55" : "opacity-100"
                 }`}
               >
-                {products.map((product) => (
+                {visibleProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>

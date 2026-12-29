@@ -57,10 +57,10 @@ const DEFAULT_WEIGHT: Record<JewelryKind, string> = {
 };
 
 const DEFAULT_CARE_INSTRUCTIONS = [
-  "Store flat inside your Niara anti-tarnish champagne velvet box when not worn.",
-  "Apply perfumes, serums, hairspray, and lotions before putting on your jewellery.",
+  "Store flat inside your Niara anti-tarnish slate-blue velvet box when not worn.",
+  "Apply perfumes, serums, hairspray, and lotions before putting on your silver jewellery.",
   "Avoid direct contact with swimming pools, saltwater, and harsh household cleansers.",
-  "Wipe gently after wear with a soft, lint-free microfiber cloth to preserve the gold lustre.",
+  "Buff gently with a soft, lint-free silver polishing cloth to keep the 925 sterling sheen mirror-bright.",
 ];
 
 /**
@@ -101,13 +101,13 @@ export function extractProductSpecs(
     Object.entries(selectedChoices).find(([k]) => /finish|plating|metal|color|colour/i.test(k))?.[1];
 
   const metalDetails =
-    metalFromAdmin || "925 Sterling Silver (Certified Hallmarked Base)";
+    metalFromAdmin || "925 Sterling Silver (Certified Hallmarked)";
 
   const goldPlatingDetails =
     platingFromAdmin ||
     (pickedFinish
-      ? `14K / 18K Gold Plating · Selected: ${pickedFinish}`
-      : "14K / 18K Gold Plating (2.5-micron Anti-Tarnish Vermeil)");
+      ? `Selected Finish: ${pickedFinish}`
+      : "Anti-Tarnish Rhodium / High-Polish Silver Finish");
 
   const dimensions = dimensionsFromAdmin || DEFAULT_DIMENSIONS[jewelryKind];
 
@@ -165,10 +165,10 @@ const SEEDED_TEMPLATES: Omit<CustomerReview, "id" | "productId">[] = [
     author: "Ananya Verma",
     location: "Mumbai",
     rating: 5,
-    title: "Luminous finish and remarkably comfortable",
+    title: "Mirror silver shine and remarkably comfortable",
     comment:
-      "The 925 sterling silver weight feels substantial yet effortless all day, and the 18K gold tone sits softly against the skin. Arrived in the champagne velvet box ready to gift.",
-    variantLabel: "18K Yellow Gold",
+      "The 925 sterling silver weight feels substantial yet effortless all day, and the cool rhodium finish gleams softly against the skin. Arrived in the slate-blue velvet box ready to gift.",
+    variantLabel: "925 Sterling Silver",
     verified: true,
     photos: [],
     createdAt: "2026-11-18",
@@ -179,7 +179,7 @@ const SEEDED_TEMPLATES: Omit<CustomerReview, "id" | "productId">[] = [
     rating: 5,
     title: "Exact proportions & refined craftsmanship",
     comment:
-      "Checked the dimensions before ordering and it matched to the millimetre. No tarnishing after weeks of daily wear—looks even brighter in natural light.",
+      "Direct purchase without fussing over sizes worked seamlessly. No tarnishing after weeks of daily wear—looks even brighter in natural light.",
     verified: true,
     photos: [],
     createdAt: "2026-11-29",
@@ -190,7 +190,7 @@ const SEEDED_TEMPLATES: Omit<CustomerReview, "id" | "productId">[] = [
     rating: 4,
     title: "Thoughtful packaging & fast PIN delivery",
     comment:
-      "Reached Delhi in 3 days well packed inside the anti-tarnish pouch. Delicate architectural detailing stands out without feeling loud.",
+      "PIN code auto-fill detected my area immediately and the order reached Delhi in 3 days well packed inside the anti-tarnish pouch.",
     verified: true,
     photos: [],
     createdAt: "2026-12-06",

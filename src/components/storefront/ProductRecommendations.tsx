@@ -172,7 +172,7 @@ export default function ProductRecommendations({
                   {formatInr(bundleTotal)}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Includes complimentary champagne velvet keepsake boxes &amp; free insured delivery.
+                  Includes complimentary anti-tarnish slate-blue velvet keepsake boxes &amp; free insured delivery.
                 </p>
               </div>
 

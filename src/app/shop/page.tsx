@@ -1,24 +1,28 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import ShopView from "../../components/storefront/ShopView";
 import { getFilteredCategories } from "../../lib/curated-collections";
+import { isSilverProduct } from "../../lib/silver-utils";
 import { fetchProducts } from "../../wix/storefront/catalog";
 import type { Category, ProductSummary } from "../../wix/storefront/types";
 
 export const metadata: Metadata = {
-  title: "Shop All Jewelry",
+  title: "Shop All 925 Silver Jewellery",
   description:
-    "Browse Niara Jewels fine jewelry — Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, HIM Collection, and Gifts Under ₹2,000.",
+    "Browse Niara Jewels pure 925 sterling silver jewellery — Shop for Her, Shop for Him, Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, and Gifts Under ₹1,999.",
 };
 
 async function ShopLoader() {
+  await connection();
   let products: ProductSummary[] = [];
   let categories: Category[] = [];
   try {
     [products, categories] = await Promise.all([
-      fetchProducts({ limit: 24 }),
+      fetchProducts({ limit: 48 }),
       getFilteredCategories(),
     ]);
+    products = products.filter(isSilverProduct);
   } catch {
     // Guarded: ShopView renders retry / empty state cleanly
   }
@@ -36,11 +40,12 @@ export default function ShopPage() {
       <div className="mb-8 space-y-2">
         <p className="eyebrow">Niara Jewels Collection</p>
         <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
-          All Fine Jewelry
+          All 925 Sterling Silver
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Explore sculptural 18k gold vermeil designs across Earrings, Necklaces, Rings,
-          Bracelets, Mini Mangalsutras, and our HIM collection.
+          Explore sculpted pure 925 sterling silver designs across Shop for Her, Shop for
+          Him, Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, and Gifts Under
+          ₹1,999.
         </p>
       </div>
 

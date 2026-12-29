@@ -1,5 +1,6 @@
 import { fetchCategories, searchCatalog } from "../wix/storefront/catalog";
 import type { Category, ProductSummary } from "../wix/storefront/types";
+import { isSilverProduct, isUnder1999 } from "./silver-utils";
 
 export const REMOVED_CATEGORY_SLUGS = new Set([
   "anklets",
@@ -45,36 +46,36 @@ export const HER_SUBCATEGORIES: SubcategoryCardSpec[] = [
     name: "Rings",
     slug: "rings",
     href: "/category/rings",
-    subtitle: "Solitaires, eternity bands & stacks",
-    imageUrl: "/sections/ring-solitaire.jpg",
+    subtitle: "925 silver dome bands & minimalist stacks",
+    imageUrl: "/sections/silver-rings.jpg",
   },
   {
     name: "Earrings",
     slug: "earrings",
     href: "/category/earrings",
-    subtitle: "Sculptural hoops, drops & chandbalis",
-    imageUrl: "/sections/earrings-jhumka.jpg",
+    subtitle: "Sculpted silver hoops, studs & drops",
+    imageUrl: "/sections/silver-her.jpg",
   },
   {
     name: "Chains & Necklaces",
     slug: "necklaces",
     href: "/category/necklaces",
-    subtitle: "Layered chains, lockets & pendants",
-    imageUrl: "/sections/her-chains-necklaces.jpg",
+    subtitle: "Layered snake, box & pendant chains",
+    imageUrl: "/sections/silver-hero-2.jpg",
   },
   {
-    name: "Mini Mangalsutras – 18K Gold Plated",
+    name: "Mini Mangalsutras",
     slug: "mini-mangalsutras",
     href: "/category/mini-mangalsutras",
-    subtitle: "Modern 18k gold-plated heirloom links",
-    imageUrl: "/sections/mini-mangalsutra.jpg",
+    subtitle: "Modern sterling silver heirloom links",
+    imageUrl: "/sections/silver-coming-soon.jpg",
   },
   {
     name: "Bracelets",
     slug: "bracelets",
     href: "/category/bracelets",
-    subtitle: "Tennis links & hammered bangles",
-    imageUrl: "/sections/her-bracelets.jpg",
+    subtitle: "Fine silver links & polished cuffs",
+    imageUrl: "/sections/silver-gifts.jpg",
   },
 ];
 
@@ -83,80 +84,79 @@ export const HIM_SUBCATEGORIES: SubcategoryCardSpec[] = [
     name: "Chains",
     slug: "him-chains",
     href: "/category/him-chains",
-    subtitle: "Rope, herringbone & medallion links",
-    imageUrl: "/sections/necklace-emerald.jpg",
+    subtitle: "Chunky curb, box & layered silver links",
+    imageUrl: "/sections/silver-him.jpg",
   },
   {
     name: "Rings",
     slug: "him-rings",
     href: "/category/him-rings",
-    subtitle: "Brushed signets & comfort bands",
-    imageUrl: "/sections/ring-stack.jpg",
+    subtitle: "Brushed signets & matte silver bands",
+    imageUrl: "/sections/silver-rings.jpg",
   },
   {
     name: "Ear Studs",
     slug: "him-ear-studs",
     href: "/category/him-ear-studs",
-    subtitle: "Minimalist bezel & solitaire studs",
-    imageUrl:
-      "https://static.wixstatic.com/media/ac8726_ba4c6f17308746d1aa5ee2dd01087deb~mv2.jpg",
+    subtitle: "Minimalist plain silver studs & huggies",
+    imageUrl: "/sections/silver-hero-1.jpg",
   },
   {
     name: "Bracelets",
     slug: "him-bracelets",
     href: "/category/him-bracelets",
-    subtitle: "Architectural cuffs & onyx chains",
-    imageUrl: "/sections/bracelet-cuff.jpg",
+    subtitle: "Hinged brushed cuffs & link wristlets",
+    imageUrl: "/sections/silver-coming-soon.jpg",
   },
 ];
 
 export const CURATED_GIFTING_SUBCATEGORIES: SubcategoryCardSpec[] = [
   {
+    name: "Gifts Under ₹1,999",
+    slug: "gifts-under-1999",
+    href: "/category/gifts-under-1999",
+    subtitle: "Pure 925 silver keepsakes under ₹1,999",
+    imageUrl: "/sections/silver-gifts.jpg",
+  },
+  {
     name: "Shop for Her",
     slug: "her",
     href: "/category/her",
-    subtitle: "Luminous rings, earrings, chains & bracelets",
-    imageUrl: "/sections/new-arrivals.jpg",
+    subtitle: "Silver hoops, chains, rings & bracelets",
+    imageUrl: "/sections/silver-her.jpg",
   },
   {
     name: "Shop for Him",
     slug: "him",
     href: "/category/him",
-    subtitle: "Chains, signet rings, ear studs & cuffs",
-    imageUrl: "/sections/bracelet-cuff.jpg",
-  },
-  {
-    name: "New Arrivals",
-    slug: "new-arrivals",
-    href: "/category/new-arrivals",
-    subtitle: "Latest small-batch atelier releases",
-    imageUrl: "/sections/gifts-under-2000.jpg",
+    subtitle: "Silver curb chains, signets & cuffs",
+    imageUrl: "/sections/silver-him.jpg",
   },
 ];
 
 export const COMING_SOON_COLLECTIONS: SubcategoryCardSpec[] = [
   {
-    name: "Mini Mangalsutras – 18K Gold Plated",
-    slug: "mini-mangalsutras",
-    href: "/category/mini-mangalsutras",
-    subtitle: "Delicate onyx & 18K gold-plated heirloom silhouettes",
-    imageUrl: "/sections/mini-mangalsutra.jpg",
+    name: "Moonlight Curb Chains",
+    slug: "him-chains",
+    href: "/category/him-chains",
+    subtitle: "Heavyweight hallmarked 925 silver links",
+    imageUrl: "/sections/silver-coming-soon.jpg",
     comingSoon: true,
   },
   {
-    name: "Heritage Layered Chains Capsule",
-    slug: "necklaces",
-    href: "/category/necklaces",
-    subtitle: "Fine box, herringbone & medallion layering sets",
-    imageUrl: "/sections/her-chains-necklaces.jpg",
+    name: "Sculpted Teardrop Silver Hoops",
+    slug: "earrings",
+    href: "/category/earrings",
+    subtitle: "Mirror-polished hollow-form statement hoops",
+    imageUrl: "/sections/silver-hero-1.jpg",
     comingSoon: true,
   },
   {
-    name: "Sculpted Evening Bracelets",
-    slug: "bracelets",
-    href: "/category/bracelets",
-    subtitle: "Articulated tennis links & satin-hammered bangles",
-    imageUrl: "/sections/her-bracelets.jpg",
+    name: "Minimalist Silver Ring Stacks",
+    slug: "rings",
+    href: "/category/rings",
+    subtitle: "Brushed & mirror dome bands in pure 925 silver",
+    imageUrl: "/sections/silver-rings.jpg",
     comingSoon: true,
   },
 ];
@@ -164,16 +164,10 @@ export const COMING_SOON_COLLECTIONS: SubcategoryCardSpec[] = [
 export const EXTRA_NAV_CATEGORIES: { name: string; slug: string }[] = [
   { name: "Shop for Her", slug: "her" },
   { name: "Shop for Him", slug: "him" },
-  { name: "Curated Gifting", slug: "curated-gifting" },
+  { name: "Gifts Under ₹1,999", slug: "gifts-under-1999" },
   { name: "Coming Soon", slug: "coming-soon" },
-  { name: "Mini Mangalsutras", slug: "mini-mangalsutras" },
 ];
 
-/**
- * Editable "Shop by Bond" slider configuration.
- * Temporary labels provided for initial launch — update `name`, `caption`, or `href` here
- * once the client finalizes the wording without changing any slider component code.
- */
 export interface ShopByBondItem {
   id: string;
   name: string;
@@ -187,62 +181,71 @@ export const SHOP_BY_BOND: ShopByBondItem[] = [
   {
     id: "mom",
     name: "Mom",
-    caption: "Timeless pearl & heirloom drops",
+    caption: "Luminous pearl & silver drops",
     href: "/category/earrings",
-    imageUrl: "/sections/bond-mom.jpg",
+    imageUrl: "/sections/silver-her.jpg",
     shape: "arch",
   },
   {
     id: "dad",
     name: "Dad",
-    caption: "Architectural chains & classics",
+    caption: "Architectural 925 silver classics",
     href: "/category/him-chains",
-    imageUrl: "/sections/bond-dad.jpg",
+    imageUrl: "/sections/silver-him.jpg",
     shape: "pill",
   },
   {
     id: "bro",
     name: "Bro",
-    caption: "Sculpted cuffs & daily bands",
+    caption: "Brushed silver cuffs & bands",
     href: "/category/him-bracelets",
-    imageUrl: "/sections/bracelet-cuff.jpg",
+    imageUrl: "/sections/silver-coming-soon.jpg",
     shape: "soft",
   },
   {
     id: "sis",
     name: "Sis",
-    caption: "Layered chains & luminous charms",
+    caption: "Layered snake & box silver chains",
     href: "/category/necklaces",
-    imageUrl: "/sections/bond-sis.jpg",
+    imageUrl: "/sections/silver-hero-2.jpg",
     shape: "arch",
   },
   {
     id: "friends",
     name: "Friends",
-    caption: "Everyday hoops & bright keepsakes",
-    href: `/category/${encodeURIComponent("gifts-under-₹2000")}`,
-    imageUrl: "/sections/bond-friends.jpg",
+    caption: "Everyday silver gifts under ₹1,999",
+    href: "/category/gifts-under-1999",
+    imageUrl: "/sections/silver-gifts.jpg",
     shape: "pill",
   },
   {
     id: "wife",
     name: "Wife",
-    caption: "Modern heritage & solitaire grace",
+    caption: "Statement silver elegance",
     href: "/category/her",
-    imageUrl: "/sections/hero-model-her.jpg",
+    imageUrl: "/sections/silver-hero-1.jpg",
     shape: "arch",
   },
   {
     id: "husband",
     name: "Husband",
-    caption: "Signet rings & refined gold links",
+    caption: "Matte signets & sterling cuffs",
     href: "/category/him",
-    imageUrl: "/sections/hero-model-him.jpg",
+    imageUrl: "/sections/silver-rings.jpg",
     shape: "soft",
   },
 ];
 
-async function fetchByCategoryNames(
+async function fetchSilverCatalogPool(): Promise<ProductSummary[]> {
+  try {
+    const res = await searchCatalog({ limit: 100 });
+    return res.products.filter(isSilverProduct);
+  } catch {
+    return [];
+  }
+}
+
+async function fetchSilverByCategoryNames(
   categories: Category[],
   names: string[],
   limitPerCat = 12
@@ -253,7 +256,9 @@ async function fetchByCategoryNames(
     .filter((id): id is string => Boolean(id));
   const batches = await Promise.all(
     ids.map((categoryId) =>
-      searchCatalog({ categoryId, limit: limitPerCat }).then((r) => r.products).catch(() => [])
+      searchCatalog({ categoryId, limit: limitPerCat })
+        .then((r) => r.products.filter(isSilverProduct))
+        .catch(() => [])
     )
   );
   const seen = new Set<string>();
@@ -269,146 +274,135 @@ async function fetchByCategoryNames(
   return out;
 }
 
+const giftsUnder1999Spec: VirtualCollectionSpec = {
+  slug: "gifts-under-1999",
+  name: "Gifts Under ₹1,999",
+  eyebrow: "925 Sterling Silver Gifting",
+  description:
+    "Refined everyday hallmarked 925 sterling silver keepsakes priced under ₹1,999 — presented in our anti-tarnish slate-blue velvet gift box.",
+  imageUrl: "/sections/silver-gifts.jpg",
+  matchProducts: async () => {
+    const pool = await fetchSilverCatalogPool();
+    return pool.filter(isUnder1999);
+  },
+};
+
 export const VIRTUAL_COLLECTIONS: Record<string, VirtualCollectionSpec> = {
+  "gifts-under-1999": giftsUnder1999Spec,
+  "gifts-under-₹1999": giftsUnder1999Spec,
+  "gifts-under-₹2000": giftsUnder1999Spec,
   "mini-mangalsutras": {
     slug: "mini-mangalsutras",
-    name: "Mini Mangalsutras – 18K Gold Plated",
-    eyebrow: "Modern Heritage",
+    name: "Mini Mangalsutras – 925 Silver",
+    eyebrow: "Modern Silver Heritage",
     description:
-      "Contemporary fine-chain and onyx-beaded mini mangalsutras crafted in 18k gold plate for effortless everyday wear.",
-    imageUrl: "/sections/mini-mangalsutra.jpg",
+      "Contemporary fine-chain and onyx-beaded mini mangalsutras crafted in pure hallmarked 925 sterling silver for effortless daily wear.",
+    imageUrl: "/sections/silver-coming-soon.jpg",
     matchProducts: async (categories) => {
-      const [mRes, oRes, bracelets] = await Promise.all([
-        searchCatalog({ search: "Mangalsutra", limit: 12 }).then((r) => r.products).catch(() => []),
-        searchCatalog({ search: "Onyx", limit: 12 }).then((r) => r.products).catch(() => []),
-        fetchByCategoryNames(categories, ["Necklaces", "Bracelets"], 6),
-      ]);
-      const merged = [...mRes, ...oRes, ...bracelets.filter((p) => /bar|bezel|solitaire|delicate|onyx/i.test(p.name))];
-      const seen = new Set<string>();
-      return merged.filter((p) => {
-        if (seen.has(p.id)) return false;
-        seen.add(p.id);
-        return true;
-      });
+      const items = await fetchSilverByCategoryNames(categories, ["Necklaces", "Bracelets"], 12);
+      const curated = items.filter((p) => /mangalsutra|onyx|bar|bezel|delicate|pearl/i.test(p.name));
+      return curated.length > 0 ? curated : items.slice(0, 8);
     },
   },
   her: {
     slug: "her",
-    name: "Shop for Her",
-    eyebrow: "Curated for Her",
+    name: "HER – 925 Silver Collection",
+    eyebrow: "Shop for Her · Pure 925 Silver",
     description:
-      "Sculptural earrings, luminous necklaces, mini mangalsutras, bracelets, and solitaire rings crafted in 18k gold vermeil.",
-    imageUrl: "/sections/new-arrivals.jpg",
+      "Luminous sterling silver hoops, layered chains, sleek dome bands, bracelets, and pearl accents crafted exclusively for her.",
+    imageUrl: "/sections/silver-her.jpg",
     matchProducts: async (categories) =>
-      fetchByCategoryNames(categories, ["Earrings", "Necklaces", "Rings", "Bracelets"], 8),
+      fetchSilverByCategoryNames(categories, ["Earrings", "Necklaces", "Rings", "Bracelets"], 10),
   },
   him: {
     slug: "him",
-    name: "Shop for Him",
-    eyebrow: "HIM Collection",
+    name: "HIM – 925 Silver Collection",
+    eyebrow: "Shop for Him · Pure 925 Silver",
     description:
-      "Architectural chains, brushed signet rings, minimalist ear studs, and sculptural cuffs engineered for everyday distinction.",
-    imageUrl: "/sections/bracelet-cuff.jpg",
+      "Chunky curb chains, brushed sterling silver signets, minimalist ear studs, and hinged architectural cuffs crafted exclusively for him.",
+    imageUrl: "/sections/silver-him.jpg",
     matchProducts: async (categories) => {
-      const all = await fetchByCategoryNames(categories, ["Rings", "Bracelets", "Necklaces", "Earrings"], 12);
+      const all = await fetchSilverByCategoryNames(categories, ["Rings", "Bracelets", "Necklaces", "Earrings"], 12);
       const curated = all.filter((p) =>
-        /signet|dome|rope|medallion|emerald|onyx|cuff|box-chain|stud/i.test(p.name)
+        /signet|dome|band|cuff|wristlet|medallion|emerald|bar|stud|huggie|hoop|stack/i.test(p.name)
       );
       return curated.length > 0 ? curated : all.slice(0, 12);
     },
   },
   "him-chains": {
     slug: "him-chains",
-    name: "HIM · Chains",
-    eyebrow: "HIM Subcategory",
+    name: "HIM · Silver Chains",
+    eyebrow: "HIM 925 Silver Subcategory",
     description:
-      "Refined rope chains, heritage medallions, and clean architectural pendants proportioned for him.",
-    imageUrl: "/sections/necklace-emerald.jpg",
+      "Refined sterling silver box chains, architectural bar pendants, and heritage medallions proportioned for him.",
+    imageUrl: "/sections/silver-him.jpg",
     breadcrumbs: [{ id: "him", name: "HIM", slug: "him" }],
     matchProducts: async (categories) => {
-      const items = await fetchByCategoryNames(categories, ["Necklaces"], 12);
-      const filtered = items.filter((p) => /rope|medallion|bar|emerald|herringbone/i.test(p.name));
-      return filtered.length > 0 ? filtered : items.slice(0, 6);
+      const items = await fetchSilverByCategoryNames(categories, ["Necklaces"], 12);
+      return items.length > 0 ? items : [];
     },
   },
   "him-rings": {
     slug: "him-rings",
-    name: "HIM · Rings",
-    eyebrow: "HIM Subcategory",
+    name: "HIM · Silver Rings",
+    eyebrow: "HIM 925 Silver Subcategory",
     description:
-      "Satin-brushed cushion signets, comfort-fit dome bands, and clean architectural rings.",
-    imageUrl: "/sections/ring-stack.jpg",
+      "Brushed cushion signets, sleek dome bands, and clean architectural rings in pure 925 sterling silver — no size selection required.",
+    imageUrl: "/sections/silver-rings.jpg",
     breadcrumbs: [{ id: "him", name: "HIM", slug: "him" }],
     matchProducts: async (categories) => {
-      const items = await fetchByCategoryNames(categories, ["Rings"], 12);
-      const filtered = items.filter((p) => /signet|dome|band|stacking|cathedral/i.test(p.name));
-      return filtered.length > 0 ? filtered : items.slice(0, 6);
+      const items = await fetchSilverByCategoryNames(categories, ["Rings"], 12);
+      return items.length > 0 ? items : [];
     },
   },
   "him-ear-studs": {
     slug: "him-ear-studs",
-    name: "HIM · Ear Studs",
-    eyebrow: "HIM Subcategory",
+    name: "HIM · Silver Ear Studs",
+    eyebrow: "HIM 925 Silver Subcategory",
     description:
-      "Minimalist bezel-set studs, four-prong solitaires, and micro-pave huggies with secure screw-backs.",
-    imageUrl:
-      "https://static.wixstatic.com/media/ac8726_ba4c6f17308746d1aa5ee2dd01087deb~mv2.jpg",
+      "Minimalist sterling silver studs and micro-pave huggies engineered for all-day comfort.",
+    imageUrl: "/sections/silver-hero-1.jpg",
     breadcrumbs: [{ id: "him", name: "HIM", slug: "him" }],
     matchProducts: async (categories) => {
-      const items = await fetchByCategoryNames(categories, ["Earrings"], 12);
-      const filtered = items.filter((p) => /stud|huggie|hoop/i.test(p.name));
+      const items = await fetchSilverByCategoryNames(categories, ["Earrings"], 12);
+      const filtered = items.filter((p) => /stud|huggie|hoop|cuff/i.test(p.name));
       return filtered.length > 0 ? filtered : items.slice(0, 6);
     },
   },
   "him-bracelets": {
     slug: "him-bracelets",
-    name: "HIM · Bracelets",
-    eyebrow: "HIM Subcategory",
+    name: "HIM · Silver Bracelets",
+    eyebrow: "HIM 925 Silver Subcategory",
     description:
-      "Hinged architectural cuffs, box-chain wristlets, and black onyx station bracelets.",
-    imageUrl: "/sections/bracelet-cuff.jpg",
+      "Hinged architectural cuffs, box-chain wristlets, and link bracelets crafted in hallmarked 925 sterling silver.",
+    imageUrl: "/sections/silver-coming-soon.jpg",
     breadcrumbs: [{ id: "him", name: "HIM", slug: "him" }],
-    matchProducts: async (categories) => {
-      const items = await fetchByCategoryNames(categories, ["Bracelets"], 12);
-      return items.length > 0 ? items : [];
-    },
+    matchProducts: async (categories) =>
+      fetchSilverByCategoryNames(categories, ["Bracelets"], 12),
   },
   "curated-gifting": {
     slug: "curated-gifting",
-    name: "Curated Gifting",
+    name: "Curated Silver Gifting",
     eyebrow: "Presented in Anti-Tarnish Velvet",
     description:
-      "Thoughtfully chosen keepsakes for Her, for Him, and fresh New Arrivals — packaged in our signature champagne velvet box.",
-    imageUrl: "/sections/gifts-under-2000.jpg",
-    matchProducts: async (categories) => {
-      const gifts = await fetchByCategoryNames(
-        categories,
-        ["Gifts Under ₹2,000", "New Arrivals", "Bestsellers"],
-        8
-      );
-      if (gifts.length > 0) return gifts.slice(0, 12);
-      return fetchByCategoryNames(categories, ["Earrings", "Necklaces", "Rings", "Bracelets"], 4);
+      "Pure 925 sterling silver keepsakes for Her, for Him, and Gifts Under ₹1,999 — ready to gift in signature slate-blue velvet.",
+    imageUrl: "/sections/silver-gifts.jpg",
+    matchProducts: async () => {
+      const pool = await fetchSilverCatalogPool();
+      const under = pool.filter(isUnder1999);
+      return under.length >= 4 ? under : pool.slice(0, 12);
     },
   },
   "coming-soon": {
     slug: "coming-soon",
-    name: "Coming Soon",
-    eyebrow: "Upcoming Atelier Releases",
+    name: "Coming Soon – 925 Silver Releases",
+    eyebrow: "Upcoming Atelier Capsules",
     description:
-      "Preview upcoming seasonal releases and limited-batch capsules arriving soon at Niara Jewels — including 18K gold-plated Mini Mangalsutras and layered fine silhouettes.",
-    imageUrl: "/sections/mini-mangalsutra.jpg",
-    matchProducts: async (categories) => {
-      const [mRes, oRes, upcoming] = await Promise.all([
-        searchCatalog({ search: "Mangalsutra", limit: 12 }).then((r) => r.products).catch(() => []),
-        searchCatalog({ search: "Onyx", limit: 8 }).then((r) => r.products).catch(() => []),
-        fetchByCategoryNames(categories, ["New Arrivals", "Necklaces", "Bracelets"], 6),
-      ]);
-      const seen = new Set<string>();
-      return [...mRes, ...oRes, ...upcoming].filter((p) => {
-        if (seen.has(p.id)) return false;
-        seen.add(p.id);
-        return true;
-      }).slice(0, 12);
+      "Preview upcoming pure 925 sterling silver releases — heavyweight curb chains, sculpted mirror hoops, and stacked silver bands arriving soon.",
+    imageUrl: "/sections/silver-coming-soon.jpg",
+    matchProducts: async () => {
+      const pool = await fetchSilverCatalogPool();
+      return pool.slice(0, 8);
     },
   },
 };

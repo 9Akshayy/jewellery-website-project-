@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import ProductDetailView from "../../../components/storefront/ProductDetailView";
+import { isSilverProduct } from "../../../lib/silver-utils";
 import {
   fetchProductBySlug,
   fetchProducts,
@@ -22,17 +24,17 @@ export async function generateMetadata({
   }
   return {
     title: product.name,
-    description: `${product.name} — ${product.price}. 925 Sterling Silver with 14K / 18K Gold Plating at Niara Jewels.`,
+    description: `${product.name} — ${product.price}. Pure 925 Sterling Silver jewellery at Niara Jewels.`,
   };
 }
 
-/** Filters out the current piece and removed anklets from automatic Wix recommendations. */
+/** Filters out current piece, anklets, and non-silver items from recommendations. */
 function filterRecommendations(items: ProductSummary[], currentId: string): ProductSummary[] {
   const seen = new Set<string>([currentId]);
   const out: ProductSummary[] = [];
   for (const item of items) {
     if (seen.has(item.id)) continue;
-    if (/\banklet\b/i.test(item.name)) continue;
+    if (!isSilverProduct(item)) continue;
     seen.add(item.id);
     out.push(item);
   }
@@ -67,6 +69,7 @@ async function fetchRecommendations(product: ProductDetail) {
 }
 
 async function ProductLoader({ slug }: { slug: string }) {
+  await connection();
   const decoded = decodeURIComponent(slug);
   const product = await fetchProductBySlug(decoded).catch(() => null);
   if (!product) {

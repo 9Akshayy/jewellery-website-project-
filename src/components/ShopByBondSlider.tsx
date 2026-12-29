@@ -85,7 +85,7 @@ export default function ShopByBondSlider() {
                   alt={`Jewellery gifts for ${bond.name}`}
                   loading="lazy"
                   className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                    bond.id === "wife" || bond.id === "husband" ? "object-top" : "object-center"
+                    ["mom", "dad", "sis", "wife"].includes(bond.id) ? "object-top" : "object-center"
                   }`}
                 />
               </div>

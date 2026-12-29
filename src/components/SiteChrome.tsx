@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandLogo from "./BrandLogo";
+import HeaderSearchBar from "./HeaderSearchBar";
 import JewelryConciergeChat from "./JewelryConciergeChat";
 import CartButton from "./storefront/CartButton";
 import CartDrawer from "./storefront/CartDrawer";
@@ -19,19 +20,19 @@ const PRIMARY_NAV: PrimaryNavGroup[] = [
   {
     label: "Shop for Her",
     href: "/category/her",
-    description: "Luminous 18K gold vermeil silhouettes crafted for her.",
+    description: "Pure 925 sterling silver silhouettes crafted for her.",
     subcategories: [
       { label: "Rings", href: "/category/rings" },
       { label: "Earrings", href: "/category/earrings" },
       { label: "Chains & Necklaces", href: "/category/necklaces" },
-      { label: "Mini Mangalsutras – 18K Gold Plated", href: "/category/mini-mangalsutras" },
+      { label: "Mini Mangalsutras", href: "/category/mini-mangalsutras" },
       { label: "Bracelets", href: "/category/bracelets" },
     ],
   },
   {
     label: "Shop for Him",
     href: "/category/him",
-    description: "Architectural chains, signets, ear studs & cuffs.",
+    description: "925 silver chains, brushed signets, ear studs & cuffs.",
     subcategories: [
       { label: "Chains", href: "/category/him-chains" },
       { label: "Rings", href: "/category/him-rings" },
@@ -40,23 +41,23 @@ const PRIMARY_NAV: PrimaryNavGroup[] = [
     ],
   },
   {
-    label: "Curated Gifting",
-    href: "/category/curated-gifting",
-    description: "Keepsakes presented in anti-tarnish champagne velvet.",
+    label: "Gifts Under ₹1,999",
+    href: "/category/gifts-under-1999",
+    description: "Thoughtful 925 sterling silver keepsakes under ₹1,999.",
     subcategories: [
+      { label: "Gifts Under ₹1,999", href: "/category/gifts-under-1999" },
       { label: "Shop for Her", href: "/category/her" },
       { label: "Shop for Him", href: "/category/him" },
-      { label: "New Arrivals", href: "/category/new-arrivals" },
     ],
   },
   {
     label: "Coming Soon",
     href: "/category/coming-soon",
-    description: "Upcoming collections & limited-batch atelier releases.",
+    description: "Upcoming 925 sterling silver capsules & releases.",
     subcategories: [
-      { label: "Mini Mangalsutras – 18K Gold Plated", href: "/category/mini-mangalsutras", note: "Upcoming Capsule" },
-      { label: "Heritage Layered Chains Capsule", href: "/category/coming-soon", note: "Preview" },
-      { label: "Sculpted Evening Bracelets", href: "/category/coming-soon", note: "Preview" },
+      { label: "Moonlight Curb Chains", href: "/category/him-chains", note: "Soon" },
+      { label: "Sculpted Teardrop Hoops", href: "/category/earrings", note: "Soon" },
+      { label: "Minimalist Ring Stacks", href: "/category/rings", note: "Soon" },
     ],
   },
 ];
@@ -91,7 +92,7 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-10"
+      className="hidden items-center justify-center gap-5 lg:flex xl:gap-7"
     >
       {PRIMARY_NAV.map((group) => {
         const isActive =
@@ -110,7 +111,7 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
               href={group.href}
               aria-expanded={isOpen}
               onFocus={() => setOpenGroup(group.label)}
-              className={`inline-flex items-center gap-1.5 whitespace-nowrap py-2 text-[12px] tracking-[0.15em] uppercase no-underline transition-colors duration-200 ${
+              className={`inline-flex items-center gap-1 whitespace-nowrap py-2 text-[11.5px] tracking-[0.14em] uppercase no-underline transition-colors duration-200 ${
                 isActive || isOpen
                   ? "font-semibold text-[var(--color-gold)]"
                   : "font-medium text-foreground/90 hover:text-[var(--color-gold)]"
@@ -118,8 +119,8 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
             >
               <span>{group.label}</span>
               <svg
-                width="11"
-                height="11"
+                width="10"
+                height="10"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -137,7 +138,7 @@ function DesktopNavLinks({ activePath }: { activePath: string | null }) {
                 aria-label={`${group.label} subcategories`}
                 className="absolute left-1/2 top-full z-40 w-72 -translate-x-1/2 pt-2"
               >
-                <div className="rounded-2xl bg-background p-4 shadow-[0_24px_54px_-18px_rgba(22,54,44,0.22)] ring-1 ring-border/70">
+                <div className="rounded-2xl bg-background p-4 shadow-[0_24px_54px_-18px_rgba(18,32,48,0.22)] ring-1 ring-border/75">
                   <div className="border-b border-border/60 pb-2.5">
                     <Link
                       href={group.href}
@@ -209,24 +210,24 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      {/* Rich Deep Emerald Announcement Bar with Champagne Gold Accent */}
-      <div className="bg-[#112821] text-[#f5efe4]">
+      {/* Midnight Sapphire-Slate Announcement Bar — Pure 925 Sterling Silver */}
+      <div className="bg-[#0e1b2b] text-[#e9eef4]">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-2 text-[11px] tracking-[0.16em] uppercase sm:px-8">
-          <span className="truncate font-medium text-[#f5efe4]/90">
-            Fine 18K Gold Vermeil &amp; Hallmarked 925 Sterling Silver
+          <span className="truncate font-medium text-[#e9eef4]/92">
+            Hallmarked 925 Sterling Silver Jewellery · Free Size Direct Purchase
           </span>
           <Link
-            href="/category/curated-gifting"
-            className="hidden shrink-0 font-semibold text-[#dfc07b] underline-offset-4 hover:underline sm:inline"
+            href="/category/gifts-under-1999"
+            className="hidden shrink-0 font-semibold text-[#cdd7e3] underline-offset-4 hover:text-white hover:underline sm:inline"
           >
-            Festive Secret Santa Gifting →
+            Silver Gifts Under ₹1,999 →
           </Link>
         </div>
       </div>
 
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-background/94 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
-          <div className="flex items-center gap-3 lg:hidden">
+      <header className="sticky top-0 z-30 border-b border-border/75 bg-background/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-8">
+          <div className="flex items-center gap-2 lg:hidden">
             <button
               ref={menuBtnRef}
               type="button"
@@ -249,74 +250,80 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
             <DesktopNavWithActive />
           </Suspense>
 
-          <div className="flex shrink-0 items-center gap-4">
-            <span className="hidden h-4 w-px bg-border lg:block" aria-hidden="true" />
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden md:block">
+              <HeaderSearchBar />
+            </div>
             <CartButton />
           </div>
+        </div>
+
+        {/* Compact Mobile Search Bar below header on phones */}
+        <div className="border-t border-border/50 px-4 py-2 md:hidden">
+          <HeaderSearchBar mobile />
         </div>
       </header>
 
       <main className="flex-1">{children}</main>
 
-      {/* Deep Forest Emerald Footer with Warm Champagne Gold Typography */}
-      <footer className="bg-[#112821] text-[#f5efe4]">
+      {/* Midnight Sapphire-Slate Footer */}
+      <footer className="bg-[#0e1b2b] text-[#e9eef4]">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-14 sm:px-8 md:grid-cols-12">
           <div className="space-y-4 md:col-span-4">
-            <div className="inline-block rounded-2xl bg-[#faf6f0] px-4 py-2.5">
+            <div className="inline-block rounded-2xl bg-[#f7f8fa] px-4 py-2.5">
               <BrandLogo href="" showTagline />
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#d9d2c4]">
-              Architectural fine jewelry crafted in 2.5-micron 18k gold vermeil over hallmarked 925
-              sterling silver alongside modern heritage mini mangalsutras and signature pieces for
-              her and him.
+            <p className="max-w-md text-sm leading-relaxed text-[#c6d0dc]">
+              Modern fine jewellery crafted exclusively in hallmarked 925 sterling silver —
+              sculpted silhouettes for HIM, HER, and effortless gifting under ₹1,999.
             </p>
-            <p className="text-xs tracking-[0.16em] text-[#dfc07b] uppercase">
-              Hand-Finished in Small Batches
+            <p className="text-xs tracking-[0.16em] text-[#cdd7e3] uppercase">
+              925 Sterling Silver · Free Insured Delivery
             </p>
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
-              Shop for Her
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
+              HER · Silver
             </h2>
-            <ul className="space-y-2 text-sm text-[#d9d2c4]">
-              <li><Link href="/category/rings" className="hover:text-[#dfc07b]">Rings</Link></li>
-              <li><Link href="/category/earrings" className="hover:text-[#dfc07b]">Earrings</Link></li>
-              <li><Link href="/category/necklaces" className="hover:text-[#dfc07b]">Chains &amp; Necklaces</Link></li>
-              <li><Link href="/category/mini-mangalsutras" className="hover:text-[#dfc07b]">Mini Mangalsutras – 18K Gold Plated</Link></li>
-              <li><Link href="/category/bracelets" className="hover:text-[#dfc07b]">Bracelets</Link></li>
+            <ul className="space-y-2 text-sm text-[#c6d0dc]">
+              <li><Link href="/category/rings" className="hover:text-white">Rings</Link></li>
+              <li><Link href="/category/earrings" className="hover:text-white">Earrings</Link></li>
+              <li><Link href="/category/necklaces" className="hover:text-white">Chains &amp; Necklaces</Link></li>
+              <li><Link href="/category/mini-mangalsutras" className="hover:text-white">Mini Mangalsutras</Link></li>
+              <li><Link href="/category/bracelets" className="hover:text-white">Bracelets</Link></li>
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
-              Shop for Him
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
+              HIM · Silver
             </h2>
-            <ul className="space-y-2 text-sm text-[#d9d2c4]">
-              <li><Link href="/category/him-chains" className="hover:text-[#dfc07b]">Chains</Link></li>
-              <li><Link href="/category/him-rings" className="hover:text-[#dfc07b]">Rings</Link></li>
-              <li><Link href="/category/him-ear-studs" className="hover:text-[#dfc07b]">Ear Studs</Link></li>
-              <li><Link href="/category/him-bracelets" className="hover:text-[#dfc07b]">Bracelets</Link></li>
+            <ul className="space-y-2 text-sm text-[#c6d0dc]">
+              <li><Link href="/category/him-chains" className="hover:text-white">Chains</Link></li>
+              <li><Link href="/category/him-rings" className="hover:text-white">Rings</Link></li>
+              <li><Link href="/category/him-ear-studs" className="hover:text-white">Ear Studs</Link></li>
+              <li><Link href="/category/him-bracelets" className="hover:text-white">Bracelets</Link></li>
             </ul>
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#dfc07b] uppercase">
-              Curated Gifting &amp; Launches
+            <h2 className="text-[11px] font-semibold tracking-[0.2em] text-[#cdd7e3] uppercase">
+              Gifting &amp; Search
             </h2>
-            <ul className="space-y-2 text-sm text-[#d9d2c4]">
-              <li><Link href="/category/curated-gifting" className="hover:text-[#dfc07b]">Curated Gifting</Link></li>
-              <li><Link href="/category/her" className="hover:text-[#dfc07b]">Shop for Her</Link></li>
-              <li><Link href="/category/him" className="hover:text-[#dfc07b]">Shop for Him</Link></li>
-              <li><Link href="/category/new-arrivals" className="hover:text-[#dfc07b]">New Arrivals</Link></li>
-              <li><Link href="/category/coming-soon" className="font-medium text-[#fbf7f0] hover:text-[#dfc07b]">Coming Soon</Link></li>
+            <ul className="space-y-2 text-sm text-[#c6d0dc]">
+              <li><Link href="/category/gifts-under-1999" className="hover:text-white">Gifts Under ₹1,999</Link></li>
+              <li><Link href="/category/coming-soon" className="hover:text-white">Coming Soon</Link></li>
+              <li><Link href="/search" className="hover:text-white">Search Silver Jewellery</Link></li>
+              <li><Link href="/category/her" className="hover:text-white">Shop for Her</Link></li>
+              <li><Link href="/category/him" className="hover:text-white">Shop for Him</Link></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#c7c0b2] sm:px-8">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-5 text-xs text-[#aeb9c7] sm:px-8">
             <span>© 2026 Niara Jewels. All rights reserved.</span>
-            <span>Prices in INR (₹)</span>
+            <span>925 Sterling Silver · Prices in INR (₹)</span>
           </div>
         </div>
       </footer>
@@ -387,11 +394,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
                 );
               })}
               <Link
-                href="/shop"
+                href="/search"
                 onClick={() => setMenuOpen(false)}
-                className="mt-4 rounded-full bg-primary px-4 py-2.5 text-center text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase hover:bg-[var(--color-gold)] hover:text-[#112821]"
+                className="mt-4 rounded-full bg-primary px-4 py-2.5 text-center text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase"
               >
-                Explore All Designs
+                Search All Silver
               </Link>
             </nav>
           </div>

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import ShopView from "../../../components/storefront/ShopView";
 import SubcategoryGrid from "../../../components/SubcategoryGrid";
@@ -12,6 +13,7 @@ import {
   REMOVED_CATEGORY_SLUGS,
   VIRTUAL_COLLECTIONS,
 } from "../../../lib/curated-collections";
+import { isSilverProduct } from "../../../lib/silver-utils";
 import { imgAttrs } from "../../../wix/media";
 import {
   fetchCategories,
@@ -47,6 +49,7 @@ export async function generateMetadata({
 }
 
 async function CategoryLoader({ slug }: { slug: string }) {
+  await connection();
   const decoded = decodeURIComponent(slug);
   const key = decoded.toLowerCase();
 
@@ -62,7 +65,8 @@ async function CategoryLoader({ slug }: { slug: string }) {
     categories = await fetchCategories();
     category = await fetchCategoryBySlug(decoded);
     if (category) {
-      products = await fetchProductsByCategory(category.id, { limit: 24 });
+      const fetched = await fetchProductsByCategory(category.id, { limit: 48 });
+      products = fetched.filter(isSilverProduct);
     }
   } catch {
     category = null;

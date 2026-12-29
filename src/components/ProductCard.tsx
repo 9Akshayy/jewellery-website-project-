@@ -19,7 +19,7 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
         href={`/products/${encodeURIComponent(p.slug)}`}
         className="flex min-w-0 flex-1 flex-col"
       >
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#efe7da]/75">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#eaedf2]/85">
           {hasImage ? (
             <>
               <img
@@ -91,26 +91,9 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
           )}
 
           <div className="mt-0.5 min-h-[18px]">
-            {p.swatches.length > 0 ? (
-              <div className="flex items-center gap-1.5" aria-label="Available finishes">
-                {p.swatches.map((hex) => (
-                  <span
-                    key={hex}
-                    className="h-3 w-3 rounded-full ring-1 ring-foreground/20 ring-offset-1 ring-offset-transparent"
-                    style={{ backgroundColor: hex }}
-                  />
-                ))}
-                {p.optionsSummary && (
-                  <span className="ml-1 text-[11px] text-muted-foreground">
-                    {p.optionsSummary.replace(/\bfinishs\b/gi, "finishes")}
-                  </span>
-                )}
-              </div>
-            ) : p.optionsSummary ? (
-              <p className="text-[11px] text-muted-foreground">
-                {p.optionsSummary.replace(/\bfinishs\b/gi, "finishes")}
-              </p>
-            ) : null}
+            <p className="text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
+              925 Sterling Silver
+            </p>
           </div>
         </div>
       </Link>

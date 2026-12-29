@@ -19,23 +19,20 @@ interface ChatMessage {
 }
 
 const QUICK_PROMPTS = [
-  "Gifts under ₹2,000",
-  "Mini Mangalsutras",
+  "Gifts under ₹1,999",
+  "Silver Rings",
   "Shop for Him",
-  "Bestselling Earrings",
+  "Coming Soon",
 ];
 
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "assistant",
-  text: "Welcome to Niara Jewels. Ask me about Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, our HIM collection, or Gifts Under ₹2,000.",
+  text: "Welcome to Niara Jewels. Ask me about 925 sterling silver pieces for HIM & HER, Gifts Under ₹1,999, or our Coming Soon releases.",
   links: [
     { label: "Shop for Her", href: "/category/her" },
     { label: "Shop for Him", href: "/category/him" },
-    {
-      label: "Gifts Under ₹2,000",
-      href: `/category/${encodeURIComponent("gifts-under-₹2000")}`,
-    },
+    { label: "Gifts Under ₹1,999", href: "/category/gifts-under-1999" },
   ],
 };
 

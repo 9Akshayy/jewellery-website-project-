@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
-/* ─── NIARA JEWELS LUXURY DESIGN SYSTEM ────────────────────────────────────────────────────
-   Rich jewel-flattering palette: Warm Porcelain Ivory, Deep Forest Emerald, Antique Gold,
-   Blush Travertine, Sage Mist & Midnight Sapphire. (Deliberately avoids plain B&W and logo maroon.) */
+/* ─── NIARA JEWELS — 925 STERLING SILVER LUXURY DESIGN SYSTEM ─────────────────────────────
+   Cool moonlight porcelain, deep midnight sapphire-slate, polished sterling silver & ice mist.
+   Crafted exclusively so hallmarked 925 sterling silver gleams with maximum clarity. */
 @theme {
-  --color-background: #faf6f0;
-  --color-foreground: #162620;
-  --color-primary: #16362c;
-  --color-primary-foreground: #fbf7f0;
-  --color-secondary: #f2e9dc;
-  --color-secondary-foreground: #162620;
-  --color-muted-foreground: #4f5953;
-  --color-border: #e4d8c7;
+  --color-background: #f7f8fa;
+  --color-foreground: #122030;
+  --color-primary: #15283d;
+  --color-primary-foreground: #f8fafc;
+  --color-secondary: #eaedf2;
+  --color-secondary-foreground: #122030;
+  --color-muted-foreground: #4c5a69;
+  --color-border: #d5dce4;
   --color-destructive: #b4232c;
 
-  --color-gold: #a97a2c;
-  --color-gold-light: #dfc07b;
-  --color-gold-soft: #f5ebd2;
-  --color-emerald: #16362c;
-  --color-emerald-deep: #0d211b;
-  --color-emerald-soft: #e6efe9;
-  --color-blush: #f4e8dc;
-  --color-sapphire: #142b3a;
-  --color-obsidian: #162620;
+  /* Silver-theme accent tokens (mapped across existing utility references) */
+  --color-gold: #3c5d7e;
+  --color-gold-light: #cdd7e3;
+  --color-gold-soft: #e6edf5;
+  --color-silver: #c7d0da;
+  --color-silver-bright: #e9eef4;
+  --color-emerald: #15283d;
+  --color-emerald-deep: #0c1826;
+  --color-emerald-soft: #e7eef5;
+  --color-blush: #eef0f5;
+  --color-sapphire: #172f49;
+  --color-obsidian: #122030;
 
   --radius-lg: 18px;
   --radius-md: 10px;
@@ -49,7 +52,7 @@
   }
 
   ::selection {
-    background-color: rgba(169, 122, 44, 0.22);
+    background-color: rgba(60, 93, 126, 0.22);
     color: var(--color-foreground);
   }
 }
@@ -72,7 +75,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Hide scrollbars cleanly for horizontal editorial sliders */
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -82,7 +84,7 @@
   }
 }
 
-@keyframes gold-shimmer {
+@keyframes silver-shimmer {
   0% {
     background-position: -200% 0;
   }
@@ -95,11 +97,11 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(223, 192, 123, 0.22) 50%,
+    rgba(220, 230, 242, 0.22) 50%,
     transparent 100%
   );
   background-size: 200% 100%;
-  animation: gold-shimmer 5.5s ease-in-out infinite;
+  animation: silver-shimmer 5.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

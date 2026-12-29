@@ -85,7 +85,7 @@ export default function QuickViewModal({
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                925 Sterling Silver · 14K / 18K Gold Plating · Insured Shipping
+                Hallmarked 925 Sterling Silver · Free-Fit Direct Purchase · Insured Shipping
               </p>
             </div>
 

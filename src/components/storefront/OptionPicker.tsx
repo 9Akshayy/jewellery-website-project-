@@ -1,20 +1,8 @@
-// The purchase controls for one product — option groups (swatches for a color option, pills
-// otherwise, choices unavailable WITH the current selection disabled), choice and free-text
-// modifiers (with the merchant's character limit), the plan picker for a subscription product, an
-// optional quantity stepper capped at the stock left, and the buy button gated by the hook:
-// disabled with a plain reason ("Choose Size") until every choice is made, "Pre-order" (with the
-// merchant's pre-order note) when the resolved variant is pre-orderable, "Only N left" when stock
-// runs low, an email form to be notified when a sold-out item returns, the hook's error inline.
-// QuickAdd's picker and your product page mount the same component, so buying behaves the same
-// in the gallery and on the PDP. Wire as-is; style via the tokens.
-//
-//   const d = useProductDetail({ initial });            // the PDP
-//   <OptionPicker detail={d} showQuantity />
-//
-// Price, name, gallery, description, and layout stay yours — render d.price / d.compareAtPrice /
-// d.pricePerUnit beside this (the range until every option is picked, then the variant's price).
+"use client";
+
 import { useState } from "react";
 import { ONE_TIME_PLAN, type UseProductDetail } from "../../hooks/storefront/useProductDetail";
+import { isSilverProduct, isSizeOptionName } from "../../lib/silver-utils";
 import { goToCheckout, setCartOpen } from "../../wix/storefront/cart-store";
 
 export default function OptionPicker({
@@ -29,7 +17,7 @@ export default function OptionPicker({
   showQuantity?: boolean;
   /** The PDP shows a direct Buy Now button alongside Add to Cart. */
   enableBuyNow?: boolean;
-  /** Opens the interactive size guide modal beside size choices. */
+  /** Opens the interactive size guide modal beside size choices when relevant. */
   onOpenSizeGuide?: () => void;
   /** Called after a successful add (a tile picker closes itself here). */
   onAdded?: () => void;
@@ -39,6 +27,14 @@ export default function OptionPicker({
   const [buyNowError, setBuyNowError] = useState<string | null>(null);
 
   if (!d.product) return null;
+  const silverItem = isSilverProduct(d.product);
+
+  // STRICT REQUIREMENT: Remove the size selection option from ALL silver products.
+  // Underlying valid variant is auto-selected in product-detail-store.ts so Add to Cart works directly.
+  const visibleOptionGroups = silverItem
+    ? d.optionGroups.filter((g) => !isSizeOptionName(g.name))
+    : d.optionGroups;
+
   const legend = "mb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground";
 
   const handleAdd = async () => {
@@ -64,8 +60,8 @@ export default function OptionPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      {d.optionGroups.map((g) => {
-        const isSizeGroup = /\b(size|length|ring|wrist)\b/i.test(g.name);
+      {visibleOptionGroups.map((g) => {
+        const isSizeGroup = isSizeOptionName(g.name);
         return (
           <fieldset key={g.id}>
             <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -84,17 +80,30 @@ export default function OptionPicker({
             </div>
             <div className="flex flex-wrap gap-1.5">
               {g.choices.map((c) => {
-                // unavailable = sold out with the other picks, or no variant has this combination
                 const unavailable = !c.inStock || !c.exists;
                 return g.isColor && c.colorCode ? (
-                  <button key={c.choiceId} type="button" aria-label={c.name} title={unavailable ? `${c.name} (unavailable)` : c.name} aria-pressed={c.selected}
-                    disabled={unavailable} onClick={() => d.selectOption(g.id, c.choiceId)}
-                    className={`h-8 w-8 rounded-full border-2 disabled:opacity-30 ${c.selected ? "border-foreground" : "border-border"}`}
-                    style={{ backgroundColor: c.colorCode }} />
-                ) : (
-                  <button key={c.choiceId} type="button" aria-pressed={c.selected} disabled={unavailable}
+                  <button
+                    key={c.choiceId}
+                    type="button"
+                    aria-label={c.name}
+                    title={unavailable ? `${c.name} (unavailable)` : c.name}
+                    aria-pressed={c.selected}
+                    disabled={unavailable}
                     onClick={() => d.selectOption(g.id, c.choiceId)}
-                    className={`rounded-control border px-3 py-1 text-sm disabled:line-through disabled:opacity-40 ${c.selected ? "border-foreground bg-foreground text-background" : "border-border"}`}>
+                    className={`h-8 w-8 rounded-full border-2 disabled:opacity-30 ${c.selected ? "border-foreground" : "border-border"}`}
+                    style={{ backgroundColor: c.colorCode }}
+                  />
+                ) : (
+                  <button
+                    key={c.choiceId}
+                    type="button"
+                    aria-pressed={c.selected}
+                    disabled={unavailable}
+                    onClick={() => d.selectOption(g.id, c.choiceId)}
+                    className={`rounded-control border px-3.5 py-1.5 text-sm disabled:line-through disabled:opacity-40 ${
+                      c.selected ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-[var(--color-gold)]"
+                    }`}
+                  >
                     {c.name}
                   </button>
                 );
@@ -103,6 +112,14 @@ export default function OptionPicker({
           </fieldset>
         );
       })}
+
+      {silverItem && d.optionGroups.some((g) => isSizeOptionName(g.name)) && (
+        <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-emerald-soft)] px-3 py-1 text-[11px] font-medium text-primary">
+          <span aria-hidden="true">✓</span>
+          <span>Free-Fit 925 Silver Design — Direct Add to Cart (No size selection required)</span>
+        </p>
+      )}
+
       {d.product.modifiers.filter((m) => m.type === "choices").map((m) => (
         <fieldset key={m.key}>
           <legend className={legend}>
@@ -112,10 +129,13 @@ export default function OptionPicker({
             {m.choices.map((c) => {
               const on = d.modifierValues[m.key] === c.key;
               return (
-                <button key={c.key} type="button" aria-pressed={on}
-                  // an optional modifier can be un-picked; a mandatory one only re-picked
+                <button
+                  key={c.key}
+                  type="button"
+                  aria-pressed={on}
                   onClick={() => d.setModifier(m.key, on && !m.mandatory ? "" : c.key)}
-                  className={`rounded-control border px-3 py-1 text-sm ${on ? "border-foreground bg-foreground text-background" : "border-border"}`}>
+                  className={`rounded-control border px-3 py-1 text-sm ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+                >
                   {c.name}
                 </button>
               );
@@ -131,8 +151,13 @@ export default function OptionPicker({
               <span>{m.title}{m.mandatory ? " *" : ""}</span>
               {m.maxChars && <span className="tabular-nums normal-case tracking-normal">{value.length}/{m.maxChars}</span>}
             </span>
-            <textarea rows={2} value={value} maxLength={m.maxChars ?? undefined} onChange={(e) => d.setModifier(m.key, e.target.value)}
-              className="rounded-md border border-border bg-background px-3 py-2 text-sm normal-case tracking-normal text-foreground" />
+            <textarea
+              rows={2}
+              value={value}
+              maxLength={m.maxChars ?? undefined}
+              onChange={(e) => d.setModifier(m.key, e.target.value)}
+              className="rounded-md border border-border bg-background px-3 py-2 text-sm normal-case tracking-normal text-foreground"
+            />
           </label>
         );
       })}
@@ -165,11 +190,25 @@ export default function OptionPicker({
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
         {showQuantity && (
           <div className="flex items-center justify-between rounded-control border border-border sm:justify-start">
-            <button type="button" aria-label="Decrease quantity" disabled={d.quantity <= 1} onClick={() => d.setQuantity(d.quantity - 1)}
-              className="px-3.5 py-2.5 text-sm disabled:opacity-40">−</button>
+            <button
+              type="button"
+              aria-label="Decrease quantity"
+              disabled={d.quantity <= 1}
+              onClick={() => d.setQuantity(d.quantity - 1)}
+              className="px-3.5 py-2.5 text-sm disabled:opacity-40"
+            >
+              −
+            </button>
             <span className="min-w-8 text-center text-sm font-medium tabular-nums">{d.quantity}</span>
-            <button type="button" aria-label="Increase quantity" disabled={d.quantity >= d.maxQuantity} onClick={() => d.setQuantity(d.quantity + 1)}
-              className="px-3.5 py-2.5 text-sm disabled:opacity-40">+</button>
+            <button
+              type="button"
+              aria-label="Increase quantity"
+              disabled={d.quantity >= d.maxQuantity}
+              onClick={() => d.setQuantity(d.quantity + 1)}
+              className="px-3.5 py-2.5 text-sm disabled:opacity-40"
+            >
+              +
+            </button>
           </div>
         )}
         <button
@@ -185,7 +224,7 @@ export default function OptionPicker({
             type="button"
             disabled={!d.canAdd || d.adding || buyingNow}
             onClick={() => handleBuyNow().catch(() => {})}
-            className="flex-1 rounded-control border border-[var(--color-gold)] bg-[var(--color-gold-soft)]/70 px-5 py-3 text-xs font-semibold tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-[var(--color-gold)] hover:text-white disabled:opacity-50"
+            className="flex-1 rounded-control border border-[var(--color-gold)] bg-[var(--color-gold-soft)] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-foreground uppercase transition-colors hover:bg-[var(--color-gold)] hover:text-white disabled:opacity-50"
           >
             {buyingNow ? "Redirecting…" : "Buy Now"}
           </button>
@@ -195,7 +234,7 @@ export default function OptionPicker({
       {addedConfirm && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 border border-emerald-600/35 bg-emerald-50/80 px-3.5 py-2.5 text-xs text-emerald-950"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-600/35 bg-emerald-50/80 px-3.5 py-2.5 text-xs text-emerald-950"
         >
           <span className="font-medium">
             ✓ Added {d.quantity} × {d.product.name} to your shopping bag.
@@ -221,12 +260,10 @@ export default function OptionPicker({
   );
 }
 
-// "Notify me when it's back": one email field; the store validates, calls Wix, and reports
-// "created" / "already-subscribed".
 function NotifyMe({ detail: d }: { detail: UseProductDetail }) {
   const [email, setEmail] = useState("");
-  if (d.notifyResult === "created") return <p className="text-xs text-muted-foreground">We'll email you when it's back in stock.</p>;
-  if (d.notifyResult === "already-subscribed") return <p className="text-xs text-muted-foreground">You're already on the list for this item.</p>;
+  if (d.notifyResult === "created") return <p className="text-xs text-muted-foreground">We&apos;ll email you when it&apos;s back in stock.</p>;
+  if (d.notifyResult === "already-subscribed") return <p className="text-xs text-muted-foreground">You&apos;re already on the list for this item.</p>;
   return (
     <form
       className="flex flex-col gap-1.5"
@@ -235,10 +272,17 @@ function NotifyMe({ detail: d }: { detail: UseProductDetail }) {
         d.notify(email).catch(() => {});
       }}
     >
-      <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground" htmlFor="notify-email">Notify me when it's back</label>
+      <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground" htmlFor="notify-email">Notify me when it&apos;s back</label>
       <div className="flex gap-2">
-        <input id="notify-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com"
-          className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground" />
+        <input
+          id="notify-email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@example.com"
+          className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
+        />
         <button type="submit" disabled={d.notifying} className="rounded-control border border-foreground px-4 py-2 text-sm font-medium disabled:opacity-50">
           {d.notifying ? "Saving…" : "Notify me"}
         </button>

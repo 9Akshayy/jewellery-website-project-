@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "../../hooks/storefront/useCart";
 import { useProductDetail } from "../../hooks/storefront/useProductDetail";
 import type { ProductSummary } from "../../wix/storefront/types";
+import { isSilverProduct } from "../../lib/silver-utils";
 import OptionPicker from "./OptionPicker";
 
 export default function QuickAdd({ product }: { product: ProductSummary }) {
@@ -70,12 +71,18 @@ function QuickAddControl({ product }: { product: ProductSummary }) {
       </div>
     );
   }
-  // Options to pick, or a single variant that isn't plainly in stock (pre-order, partial stock):
-  // the picker resolves it through useProductDetail, exactly as the PDP would.
+  const silverItem = isSilverProduct(product);
+  // Options to pick (non-size for silver items, e.g. Finish): open picker where size is auto-selected & hidden
   return (
     <div className="mt-auto pt-3">
       <button type="button" onClick={() => setOpen(true)} className={control}>
-        {product.optionsSummary ? "Choose options" : product.preorder ? "Pre-order" : "Add to cart"}
+        {silverItem && !/finish/i.test(product.optionsSummary)
+          ? "Add to cart"
+          : product.optionsSummary
+            ? "Choose options"
+            : product.preorder
+              ? "Pre-order"
+              : "Add to cart"}
       </button>
       {open && <QuickAddPicker product={product} onClose={() => setOpen(false)} />}
     </div>

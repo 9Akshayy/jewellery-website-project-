@@ -6,6 +6,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "../../hooks/storefront/useCart";
 import type { CartLine } from "../../wix/storefront/types";
+import {
+  DELIVERY_ADDRESS_STORAGE_KEY,
+  type SavedDeliveryAddress,
+} from "./DeliveryPinChecker";
 
 // Wix's line statuses in buyer words; IN_STOCK says nothing.
 function lineStatusCopy(line: CartLine): string | null {
@@ -23,6 +27,21 @@ export default function CartDrawer() {
   const [code, setCode] = useState("");
   const [codeOpen, setCodeOpen] = useState(false);
   const [note, setNoteDraft] = useState<string | null>(null); // null = not edited: show the cart's
+  const [savedAddress, setSavedAddress] = useState<SavedDeliveryAddress | null>(null);
+
+  useEffect(() => {
+    const readAddr = () => {
+      try {
+        const raw = window.localStorage.getItem(DELIVERY_ADDRESS_STORAGE_KEY);
+        setSavedAddress(raw ? (JSON.parse(raw) as SavedDeliveryAddress) : null);
+      } catch {
+        setSavedAddress(null);
+      }
+    };
+    readAddr();
+    window.addEventListener("niara-address-updated", readAddr);
+    return () => window.removeEventListener("niara-address-updated", readAddr);
+  }, [open]);
 
   // The overlay contract, done here rather than assumed from CSS: Escape closes (the backdrop
   // click is pointer-only), the page behind stops scrolling, focus moves into the panel on open
@@ -96,11 +115,13 @@ export default function CartDrawer() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{line.productName}</p>
-                  {line.descriptionLines.map((d) => (
-                    <p className="mt-0.5 text-xs text-muted-foreground" key={d}>
-                      {d}
-                    </p>
-                  ))}
+                  {line.descriptionLines
+                    .filter((d) => !/\b(ring\s*size|chain\s*length|size)\b\s*:/i.test(d))
+                    .map((d) => (
+                      <p className="mt-0.5 text-xs text-muted-foreground" key={d}>
+                        {d}
+                      </p>
+                    ))}
                   {line.subscription && (
                     <p className="mt-0.5 text-xs text-muted-foreground">Subscription: {line.subscription}</p>
                   )}
@@ -187,6 +208,18 @@ export default function CartDrawer() {
 
         {lines.length > 0 && (
           <div className="border-t border-border px-6 py-5">
+            {savedAddress && (
+              <div className="mb-3 rounded-xl bg-secondary/75 px-3 py-2 text-xs">
+                <p className="font-semibold text-foreground">
+                  Deliver to: {savedAddress.fullName || savedAddress.city} ({savedAddress.pincode})
+                </p>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {[savedAddress.houseFlat, savedAddress.area, savedAddress.city, savedAddress.state]
+                    .filter(Boolean)
+                    .join(", ")}
+                </p>
+              </div>
+            )}
             <div className="mb-3 flex flex-col gap-1.5">
               {cart?.subtotal && (
                 <div className={row}>

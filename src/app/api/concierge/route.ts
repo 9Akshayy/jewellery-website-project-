@@ -71,16 +71,16 @@ function extractPriceBounds(text: string): { minPrice?: number; maxPrice?: numbe
 
 function faqReply(text: string): string | null {
   if (/\b(hello|hi|hey|namaste|good\s*(morning|afternoon|evening))\b/i.test(text) && text.trim().length < 28) {
-    return "Welcome to Niara Jewels — Grace Reimagined. I can help you explore Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, our HIM collection, or Gifts Under ₹2,000. What are you looking for today?";
+    return "Welcome to Niara Jewels — Pure 925 Sterling Silver. I can help you explore HIM & HER silver collections, Gifts Under ₹1,999, or our Coming Soon releases. What are you looking for today?";
   }
   if (/\b(size|sizing|ring size|measure|fit)\b/i.test(text)) {
-    return "Our rings are crafted in Indian standard sizes 10, 12, 14, 16, and 18 (with select styles supporting inner band engraving up to 18 characters). On any ring page, pick your finish and size before adding to cart.";
+    return "All our 925 sterling silver pieces are crafted for effortless direct purchase — no size selection required. Click Add to Cart or Buy Now directly on any silver design.";
   }
-  if (/\b(material|vermeil|gold|silver|tarnish|care|water|purity|hallmark)\b/i.test(text) && !/\b(18k|show|find|recommend|buy|price)\b/i.test(text)) {
-    return "Our signature pieces feature 2.5 microns of 18k gold vermeil over hallmarked 925 sterling silver. Each piece ships in an anti-tarnish champagne velvet box.";
+  if (/\b(material|silver|tarnish|care|water|purity|hallmark)\b/i.test(text) && !/\b(show|find|recommend|buy|price)\b/i.test(text)) {
+    return "Our signature collection features hallmarked 925 sterling silver finished for lasting mirror shine. Every piece ships inside an anti-tarnish slate-blue velvet keepsake box.";
   }
-  if (/\b(shipping|delivery|checkout|pay|payment|order|return|exchange)\b/i.test(text)) {
-    return "Every piece ships in a complimentary velvet keepsake box. Add items with your preferred finish, size, or gift note directly to your cart and complete secure checkout from the Cart drawer.";
+  if (/\b(shipping|delivery|checkout|pay|payment|order|return|exchange|pin|pincode)\b/i.test(text)) {
+    return "Enter your 6-digit Indian PIN code or city on any product page to auto-fetch your delivery address and exact delivery window. Every order ships insured inside our velvet box.";
   }
   return null;
 }

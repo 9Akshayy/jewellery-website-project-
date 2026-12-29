@@ -4,6 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { useProductDetail } from "../../hooks/storefront/useProductDetail";
 import { extractProductSpecs } from "../../lib/pdp-metadata";
+import {
+  isSilverProduct,
+  sanitizeSilverHtml,
+  sanitizeSilverText,
+} from "../../lib/silver-utils";
 import type { ProductDetail, ProductSummary } from "../../wix/storefront/types";
 import DeliveryPinChecker from "./DeliveryPinChecker";
 import OptionPicker from "./OptionPicker";
@@ -60,6 +65,7 @@ export default function ProductDetailView(props: {
 
   const p = d.product;
   const specs = extractProductSpecs(p, d.variant?.choices);
+  const silverItem = isSilverProduct(p);
   const activeFinishLabel = d.variant
     ? Object.values(d.variant.choices).join(" · ")
     : undefined;
@@ -155,17 +161,19 @@ export default function ProductDetailView(props: {
                 onOpenSizeGuide={() => setSizeGuideOpen(true)}
               />
 
-              {/* Essential Metal, Gold Plating, Dimensions, Weight & Size Specifications */}
-              <div className="border border-border/85 bg-background p-4 sm:p-5">
+              {/* Essential Metal, Finish, Dimensions & Weight Specifications */}
+              <div className="rounded-2xl border border-border/85 bg-background p-4 sm:p-5">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
                   <h2 className="eyebrow">Jewellery Specifications</h2>
-                  <button
-                    type="button"
-                    onClick={() => setSizeGuideOpen(true)}
-                    className="text-[11px] font-semibold tracking-[0.1em] text-[var(--color-gold)] uppercase underline-offset-4 hover:underline"
-                  >
-                    Interactive Size Guide →
-                  </button>
+                  {!silverItem && (
+                    <button
+                      type="button"
+                      onClick={() => setSizeGuideOpen(true)}
+                      className="text-[11px] font-semibold tracking-[0.1em] text-[var(--color-gold)] uppercase underline-offset-4 hover:underline"
+                    >
+                      Interactive Size Guide →
+                    </button>
+                  )}
                 </div>
 
                 <dl className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
@@ -177,9 +185,13 @@ export default function ProductDetailView(props: {
                   </div>
                   <div>
                     <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
-                      Gold Plating Details
+                      Finish Details
                     </dt>
-                    <dd className="mt-0.5 text-muted-foreground">{specs.goldPlatingDetails}</dd>
+                    <dd className="mt-0.5 text-muted-foreground">
+                      {silverItem
+                        ? sanitizeSilverText(specs.goldPlatingDetails)
+                        : specs.goldPlatingDetails}
+                    </dd>
                   </div>
                   <div>
                     <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
@@ -193,21 +205,23 @@ export default function ProductDetailView(props: {
                     </dt>
                     <dd className="mt-0.5 text-muted-foreground">{specs.weightDisplay}</dd>
                   </div>
-                  <div className="sm:col-span-2">
-                    <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
-                      Available Sizes
-                    </dt>
-                    <dd className="mt-1 flex flex-wrap gap-1.5">
-                      {specs.availableSizes.map((size) => (
-                        <span
-                          key={size}
-                          className="rounded-control border border-border bg-secondary/55 px-2.5 py-0.5 text-[11px] font-medium text-foreground"
-                        >
-                          {size}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
+                  {!silverItem && (
+                    <div className="sm:col-span-2">
+                      <dt className="font-semibold tracking-[0.06em] text-foreground uppercase">
+                        Available Sizes
+                      </dt>
+                      <dd className="mt-1 flex flex-wrap gap-1.5">
+                        {specs.availableSizes.map((size) => (
+                          <span
+                            key={size}
+                            className="rounded-control border border-border bg-secondary/55 px-2.5 py-0.5 text-[11px] font-medium text-foreground"
+                          >
+                            {size}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
 
@@ -241,13 +255,17 @@ export default function ProductDetailView(props: {
                       {p.descriptionHtml ? (
                         <div
                           className="prose prose-sm max-w-none text-muted-foreground"
-                          dangerouslySetInnerHTML={{ __html: p.descriptionHtml }}
+                          dangerouslySetInnerHTML={{
+                            __html: silverItem
+                              ? sanitizeSilverHtml(p.descriptionHtml)
+                              : p.descriptionHtml,
+                          }}
                         />
                       ) : (
                         <p>
-                          Thoughtfully sculpted in hallmarked 925 sterling silver with luminous 14K / 18K
-                          gold plating for everyday radiance. Balanced for effortless wear and finished in
-                          our champagne velvet presentation box.
+                          Hallmarked 925 sterling silver with a lasting mirror polish,
+                          delivered inside our anti-tarnish slate-blue velvet presentation
+                          box.
                         </p>
                       )}
                     </div>
@@ -296,7 +314,11 @@ export default function ProductDetailView(props: {
                       {isOpen && (
                         <div
                           className="pb-4 text-sm leading-relaxed text-muted-foreground"
-                          dangerouslySetInnerHTML={{ __html: sec.html }}
+                          dangerouslySetInnerHTML={{
+                            __html: silverItem
+                              ? sanitizeSilverHtml(sec.html)
+                              : sec.html,
+                          }}
                         />
                       )}
                     </div>

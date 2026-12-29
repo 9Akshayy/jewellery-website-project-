@@ -19,11 +19,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Niara Jewels | Grace Reimagined",
+    default: "Niara Jewels | 925 Sterling Silver Jewellery",
     template: "%s | Niara Jewels",
   },
   description:
-    "Niara Jewels — Grace Reimagined. Discover fine 18k gold vermeil jewelry across Earrings, Necklaces, Rings, Bracelets, Mini Mangalsutras, Shop for Her, Shop for Him, and Gifts Under ₹2,000.",
+    "Niara Jewels — Grace Reimagined. Discover hallmarked 925 sterling silver jewellery for HIM & HER, silver gifts under ₹1,999, and upcoming silver capsules.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

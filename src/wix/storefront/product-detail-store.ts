@@ -12,6 +12,7 @@
 import { fetchBackInStockEnabled, fetchInventory, fetchProductBySlug, requestBackInStock, resolveVariant } from "./catalog";
 import { choiceAvailability, maxPurchasable, mergeInventory } from "./catalog-core";
 import { addLine } from "./cart-store";
+import { isSilverProduct, isSizeOptionName } from "../../lib/silver-utils";
 import type { OptionChoice, ProductDetail, ProductOption, ProductVariant, SubscriptionPlan } from "./types";
 
 export interface ProductDetailStoreOptions {
@@ -102,10 +103,25 @@ export interface ProductDetailStore {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Automatically selects the first buyable size/length choice on silver products so
+ * customers can add directly to cart without seeing an unnecessary size picker.
+ */
+function buildInitialSelections(product: ProductDetail | null): Record<string, string> {
+  if (!product || !isSilverProduct(product)) return {};
+  const next: Record<string, string> = {};
+  for (const o of product.options) {
+    if (!isSizeOptionName(o.name)) continue;
+    const preferred = o.choices.find((c) => c.inStock) ?? o.choices[0];
+    if (preferred) next[o.id] = preferred.choiceId;
+  }
+  return next;
+}
+
 export function createProductDetailStore({ initial, slug }: ProductDetailStoreOptions): ProductDetailStore {
   let product: ProductDetail | null = initial ?? null;
   let notFound = false;
-  let selections: Record<string, string> = {}; // optionId -> choiceId
+  let selections: Record<string, string> = buildInitialSelections(product); // optionId -> choiceId
   let lastPicked: string | null = null; // the option picked most recently — its choice's image wins
   let modifierValues: Record<string, string> = {};
   let subscriptionPlanId: string | null = null;
@@ -211,7 +227,14 @@ export function createProductDetailStore({ initial, slug }: ProductDetailStoreOp
       if (product) { enrich(); return; }
       if (!slug) return;
       fetchProductBySlug(slug)
-        .then((p) => { if (!started) return; product = p; notFound = p === null; emit(); enrich(); })
+        .then((p) => {
+          if (!started) return;
+          product = p;
+          selections = buildInitialSelections(p);
+          notFound = p === null;
+          emit();
+          enrich();
+        })
         .catch(() => { if (started) { notFound = true; emit(); } });
     },
     stop() { started = false; },
