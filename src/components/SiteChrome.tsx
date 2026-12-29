@@ -50,16 +50,6 @@ const PRIMARY_NAV: PrimaryNavGroup[] = [
       { label: "Shop for Him", href: "/category/him" },
     ],
   },
-  {
-    label: "Coming Soon",
-    href: "/category/coming-soon",
-    description: "Upcoming 925 sterling silver capsules & releases.",
-    subcategories: [
-      { label: "Moonlight Curb Chains", href: "/category/him-chains", note: "Soon" },
-      { label: "Sculpted Teardrop Hoops", href: "/category/earrings", note: "Soon" },
-      { label: "Minimalist Ring Stacks", href: "/category/rings", note: "Soon" },
-    ],
-  },
 ];
 
 function DesktopNavLinks({ activePath }: { activePath: string | null }) {
