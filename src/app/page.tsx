@@ -48,7 +48,7 @@ async function HomeLiveSections() {
   return (
     <>
       {/* 1. Circular Medallions — Pure 925 Silver Silhouettes Only (Zero Counts) */}
-      <section aria-label="Browse silver categories" className="bg-background pt-10 pb-8 lg:pt-12">
+      <section aria-label="Browse silver categories" className="bg-background pt-6 pb-6 lg:pt-8 lg:pb-8">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="flex items-end justify-between gap-4 pb-6">
             <div>
@@ -94,9 +94,9 @@ async function HomeLiveSections() {
       </section>
 
       {/* 2. Dedicated Gifting Collection — Silver Gifts Under ₹1,999 */}
-      <section aria-label="Silver gifts under 1999" className="bg-[var(--color-emerald-soft)]/70 py-12 lg:py-16">
+      <section aria-label="Silver gifts under 1999" className="bg-[var(--color-emerald-soft)]/70 py-8 lg:py-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mb-10 grid items-center gap-7 overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-[#0e1b2b] via-[#172f49] to-[#243d57] p-6 text-[#f8fafc] shadow-[0_26px_56px_-28px_rgba(14,27,43,0.5)] sm:p-9 lg:grid-cols-12 lg:p-12">
+          <div className={`${giftsUnder1999.length > 0 ? "mb-8 " : ""}grid items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0e1b2b] via-[#172f49] to-[#243d57] p-6 text-[#f8fafc] shadow-[0_26px_56px_-28px_rgba(14,27,43,0.5)] sm:p-8 lg:grid-cols-12 lg:p-10`}>
             <div className="space-y-4 lg:col-span-5">
               <span className="inline-flex items-center rounded-full bg-[#e6edf5]/18 px-3.5 py-1 text-[10.5px] font-bold tracking-[0.2em] text-[#d5e0ec] uppercase">
                 925 Silver Gifting Edit
@@ -140,9 +140,9 @@ async function HomeLiveSections() {
       </section>
 
       {/* 3. HER — Women's Pure 925 Silver Collection */}
-      <section className="bg-background py-14 lg:py-16">
+      <section className="bg-background py-9 lg:py-11">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">HER · 925 Sterling Silver</p>
               <h2 className="mt-1 font-display text-3xl font-medium text-foreground sm:text-4xl lg:text-[2.75rem]">
@@ -174,9 +174,9 @@ async function HomeLiveSections() {
       </section>
 
       {/* 4. HIM — Men's Pure 925 Silver Collection */}
-      <section className="bg-[var(--color-blush)]/85 py-14 lg:py-16">
+      <section className="bg-[var(--color-blush)]/85 py-9 lg:py-11">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">HIM · 925 Sterling Silver</p>
               <h2 className="mt-1 font-display text-3xl font-medium text-foreground sm:text-4xl lg:text-[2.75rem]">
@@ -211,9 +211,9 @@ async function HomeLiveSections() {
       <ShopByBondSlider />
 
       {/* 6. Dedicated Coming Soon — Upcoming 925 Silver Products & Collections */}
-      <section aria-label="Coming Soon upcoming silver products" className="bg-[#0e1b2b] py-14 text-[#f8fafc] lg:py-16">
+      <section aria-label="Coming Soon upcoming silver products" className="bg-[#0e1b2b] py-9 text-[#f8fafc] lg:py-11">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6edf5]/15 px-3.5 py-1 text-[10.5px] font-bold tracking-[0.2em] text-[#cdd7e3] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#cdd7e3]" aria-hidden="true" />

@@ -244,7 +244,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 pt-4 pb-20 text-xs text-[#aeb9c7] sm:flex-row sm:items-center sm:px-8 sm:pr-48 sm:pb-4">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 pt-4 pb-32 text-xs text-[#aeb9c7] sm:flex-row sm:items-center sm:px-8 sm:pr-48 sm:pb-5">
           <span>© 2026 Niara Jewels. All rights reserved.</span>
           <span>925 Sterling Silver · Prices in INR (₹)</span>
         </div>

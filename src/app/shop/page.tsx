@@ -36,8 +36,8 @@ async function ShopLoader() {
 
 export default function ShopPage() {
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8">
-      <div className="mb-8 space-y-2">
+    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:py-8">
+      <div className="mb-5 space-y-2">
         <p className="eyebrow">Niara Jewels Collection</p>
         <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
           All 925 Sterling Silver

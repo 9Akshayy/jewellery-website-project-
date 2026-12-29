@@ -53,12 +53,12 @@ export default function ShopView(props: {
   const extraTabs = EXTRA_NAV_CATEGORIES.filter((e) => !existingSlugs.has(e.slug));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {(visibleCategories.length > 0 || extraTabs.length > 0) && (
-        <nav aria-label="Jewelry categories" className="flex flex-wrap items-center gap-2 border-b border-border pb-5">
+        <nav aria-label="Jewelry categories" className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-border pb-4 sm:flex-wrap">
           <Link
             href="/shop"
-            className={`rounded-control border px-3.5 py-1.5 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
+            className={`shrink-0 whitespace-nowrap rounded-control border px-3 py-1.5 text-[11px] font-medium tracking-[0.09em] uppercase transition-colors ${
               !activeCategoryId && !isVirtual
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background text-foreground hover:border-[var(--color-gold)]"
@@ -72,7 +72,7 @@ export default function ShopView(props: {
               <Link
                 key={c.id}
                 href={`/category/${encodeURIComponent(c.slug)}`}
-                className={`rounded-control border px-3.5 py-1.5 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-control border px-3 py-1.5 text-[11px] font-medium tracking-[0.09em] uppercase transition-colors ${
                   isActive
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background text-foreground hover:border-[var(--color-gold)]"
@@ -88,7 +88,7 @@ export default function ShopView(props: {
               <Link
                 key={tab.slug}
                 href={`/category/${encodeURIComponent(tab.slug)}`}
-                className={`rounded-control border px-3.5 py-1.5 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-control border px-3 py-1.5 text-[11px] font-medium tracking-[0.09em] uppercase transition-colors ${
                   isActive
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background text-foreground hover:border-[var(--color-gold)]"
@@ -122,6 +122,29 @@ export default function ShopView(props: {
             ))}
           </div>
         )
+      ) : visibleProducts !== null && visibleProducts.length === 0 && !hasActiveFilters && !error ? (
+        <div className="rounded-2xl bg-secondary/45 px-6 py-10 text-center">
+          <p className="font-display text-2xl text-foreground">New 925 silver pieces arriving soon</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+            Only verified pure sterling silver designs are displayed here. Reach us on WhatsApp or check back soon for upcoming launches.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/"
+              className="inline-flex min-h-[42px] items-center rounded-full bg-primary px-6 py-2 text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase hover:opacity-90"
+            >
+              Back to Home
+            </Link>
+            <a
+              href="https://wa.me/918931061111?text=Hi%20Niara%20Jewels%2C%20please%20share%20your%20latest%20925%20sterling%20silver%20designs."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[42px] items-center rounded-full bg-[#25D366] px-6 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase hover:bg-[#1fb958]"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
       ) : (
         <FilterPanel shop={shop} displayCount={visibleProducts?.length}>
           {error ? (

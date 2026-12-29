@@ -29,7 +29,7 @@ export default function ShopByBondSlider() {
     <section
       id="shop-by-bond"
       aria-label="Shop by Bond"
-      className="bg-background py-14 lg:py-16"
+      className="bg-background py-9 lg:py-11"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -67,7 +67,7 @@ export default function ShopByBondSlider() {
         {/* Horizontal Scrollable Slider */}
         <div
           ref={trackRef}
-          className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 lg:gap-7"
+          className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-1 lg:gap-7"
         >
           {SHOP_BY_BOND.map((bond) => (
             <Link

@@ -23,6 +23,12 @@ const CARE_PAGES: Record<string, CarePageEntry> = {
         ],
       },
       {
+        heading: "WhatsApp Concierge",
+        body: [
+          "Message us directly on WhatsApp at +91 8931061111 for product enquiries, gifting suggestions under ₹1,999, or order updates.",
+        ],
+      },
+      {
         heading: "Direct Support Hours",
         body: [
           "Our atelier care desk responds Monday through Saturday, 10:00 AM – 6:30 PM IST (excluding national holidays).",
@@ -167,8 +173,8 @@ export default async function CustomerCarePage({
   }
 
   return (
-    <div className="mx-auto max-w-[1040px] px-4 py-12 sm:px-8 lg:py-16">
-      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-8 lg:py-10">
+      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-muted-foreground">
         <Link href="/" className="hover:text-foreground">Home</Link>
         <span aria-hidden="true">/</span>
         <span>Customer Care</span>
@@ -176,20 +182,20 @@ export default async function CustomerCarePage({
         <span className="text-foreground">{entry.title}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
-          <p className="eyebrow mb-3">Customer Care</p>
-          <ul className="space-y-1 border-l border-border pl-4 text-sm">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <aside className="min-w-0 lg:col-span-3">
+          <p className="eyebrow mb-2.5">Customer Care</p>
+          <ul className="no-scrollbar flex gap-2 overflow-x-auto pb-1 text-sm lg:flex-col lg:gap-0.5 lg:border-l lg:border-border lg:pl-4">
             {CUSTOMER_CARE_LINKS.map((item) => {
               const active = item.href.endsWith(`/${slug.toLowerCase()}`);
               return (
-                <li key={item.href}>
+                <li key={item.href} className="shrink-0">
                   <Link
                     href={item.href}
-                    className={`block py-1.5 transition-colors ${
+                    className={`block whitespace-nowrap rounded-full px-3 py-1.5 transition-colors lg:rounded-none lg:px-0 lg:py-1.5 ${
                       active
-                        ? "font-semibold text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
+                        ? "bg-primary font-semibold text-primary-foreground lg:bg-transparent lg:text-foreground"
+                        : "bg-secondary/60 text-muted-foreground hover:text-foreground lg:bg-transparent"
                     }`}
                   >
                     {item.label}
@@ -200,7 +206,7 @@ export default async function CustomerCarePage({
           </ul>
         </aside>
 
-        <article className="space-y-7 lg:col-span-8">
+        <article className="min-w-0 space-y-6 lg:col-span-9">
           <header className="space-y-3 border-b border-border pb-6">
             <p className="eyebrow">{entry.eyebrow}</p>
             <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
@@ -229,13 +235,23 @@ export default async function CustomerCarePage({
             ))}
           </div>
 
-          <div className="pt-4">
+          <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/shop"
               className="inline-flex min-h-[44px] items-center rounded-full bg-primary px-7 py-2.5 text-xs font-semibold tracking-[0.14em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
             >
               Explore 925 Silver Collection →
             </Link>
+            {slug.toLowerCase() === "contact-us" && (
+              <a
+                href="https://wa.me/918931061111?text=Hi%20Niara%20Jewels%2C%20I%27d%20love%20to%20enquire%20about%20your%20925%20sterling%20silver%20jewellery."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-2.5 text-xs font-semibold tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#1fb958]"
+              >
+                WhatsApp +91 8931061111
+              </a>
+            )}
           </div>
         </article>
       </div>

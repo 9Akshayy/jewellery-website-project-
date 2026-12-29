@@ -105,8 +105,8 @@ async function CategoryLoader({ slug }: { slug: string }) {
   const isComingSoonPage = key === "coming-soon";
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 lg:py-10">
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8 lg:py-8">
+      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
         <Link href="/" className="hover:text-foreground">Home</Link>
         <span aria-hidden="true">/</span>
         <Link href="/shop" className="hover:text-foreground">Shop</Link>
@@ -122,8 +122,8 @@ async function CategoryLoader({ slug }: { slug: string }) {
         <span className="text-foreground">{displayTitle}</span>
       </nav>
 
-      <div className="mb-8 grid items-center gap-6 border border-border/80 bg-secondary/55 p-6 sm:p-8 md:grid-cols-12">
-        <div className="space-y-2 md:col-span-8">
+      <div className="mb-5 grid items-center gap-5 rounded-2xl border border-border/80 bg-secondary/55 p-5 sm:p-6 md:grid-cols-12">
+        <div className="space-y-2 md:col-span-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <p className="eyebrow">{displayEyebrow}</p>
             {isComingSoonPage && (
@@ -142,7 +142,7 @@ async function CategoryLoader({ slug }: { slug: string }) {
           )}
         </div>
         {displayImage && (
-          <div className="hidden overflow-hidden border border-border md:col-span-4 md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-border md:col-span-5 md:block">
             {displayImage.startsWith("/") ? (
               <img
                 src={displayImage}
