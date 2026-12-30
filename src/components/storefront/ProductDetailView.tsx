@@ -12,6 +12,7 @@ import {
 import type { ProductDetail, ProductSummary } from "../../wix/storefront/types";
 import DeliveryPinChecker from "./DeliveryPinChecker";
 import OptionPicker from "./OptionPicker";
+import WishlistButton from "../WishlistButton";
 import ProductMediaGallery from "./ProductMediaGallery";
 import ProductRecommendations from "./ProductRecommendations";
 import ProductReviewsSection from "./ProductReviewsSection";
@@ -159,6 +160,17 @@ export default function ProductDetailView(props: {
                 showQuantity
                 enableBuyNow
                 onOpenSizeGuide={() => setSizeGuideOpen(true)}
+              />
+
+              <WishlistButton
+                variant="pdp"
+                product={{
+                  id: p.id,
+                  slug: p.slug,
+                  name: p.name,
+                  price: d.price,
+                  imageUrl: p.gallery[0] ?? p.imageUrl ?? "",
+                }}
               />
 
               {/* Essential Metal, Finish, Dimensions & Weight Specifications */}

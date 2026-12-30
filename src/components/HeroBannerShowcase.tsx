@@ -10,10 +10,11 @@ interface SilverSlide {
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
-  imageUrl: string;
+  imageUrl?: string;
   alt: string;
   imagePosition: string;
   scrimClass: string;
+  isMystery?: boolean;
 }
 
 const SILVER_AD_SLIDES: SilverSlide[] = [
@@ -61,17 +62,16 @@ const SILVER_AD_SLIDES: SilverSlide[] = [
   },
   {
     id: "silver-coming-soon",
-    eyebrow: "Upcoming Silver Releases",
-    headline: "Moonlight Capsule · Coming Soon",
-    subtitle:
-      "Preview upcoming heavyweight curb chains, mirror hoops, and brushed cuffs in pure 925 silver.",
-    ctaLabel: "Preview Coming Soon",
+    eyebrow: "Niara · Grace Reimagined.",
+    headline: "A little mystery.",
+    subtitle: "Something beautiful is taking shape — be the first to know.",
+    ctaLabel: "Be the First to Know",
     ctaHref: "/category/coming-soon",
-    imageUrl: "/sections/silver-coming-soon.jpg",
-    alt: "Pure 925 sterling silver curb chain, sculptural teardrop hoops, and hinged cuff on dark slate stone",
+    alt: "Soft ivory satin teaser backdrop for Niara Jewels upcoming collection",
     imagePosition: "object-center",
     scrimClass:
-      "bg-gradient-to-r from-[#0c1826]/92 via-[#122436]/55 to-transparent",
+      "bg-[linear-gradient(128deg,#dfd7ce_0%,#f6f2ec_38%,#ebe3da_66%,#d5cbc0_100%)]",
+    isMystery: true,
   },
 ];
 
@@ -113,6 +113,20 @@ export default function HeroBannerShowcase() {
         >
           {SILVER_AD_SLIDES.map((slide, idx) => {
             const isActive = idx === active;
+            if (!slide.imageUrl) {
+              return (
+                <div
+                  key={slide.id}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 bg-[linear-gradient(132deg,#122030_0%,#1c3148_46%,#2c435b_100%)] transition-opacity duration-1000 ease-out ${
+                    isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                >
+                  <div className="absolute -right-12 -top-12 h-72 w-72 rounded-full border-[6px] border-[#e6edf5]/18" />
+                  <div className="absolute bottom-8 right-12 h-44 w-44 rounded-full border border-dashed border-[#cdd7e3]/28" />
+                </div>
+              );
+            }
             return (
               <img
                 key={slide.id}
@@ -130,7 +144,9 @@ export default function HeroBannerShowcase() {
 
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 transition-all duration-700 ${current.scrimClass}`}
+            className={`pointer-events-none absolute inset-0 transition-all duration-700 ${
+              current.isMystery ? "bg-transparent" : current.scrimClass
+            }`}
           />
           <div
             aria-hidden="true"

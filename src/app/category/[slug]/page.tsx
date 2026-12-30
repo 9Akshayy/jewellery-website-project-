@@ -3,10 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import type { Metadata } from "next";
+import ComingSoonTeaser from "../../../components/ComingSoonTeaser";
 import ShopView from "../../../components/storefront/ShopView";
 import SubcategoryGrid from "../../../components/SubcategoryGrid";
 import {
-  COMING_SOON_COLLECTIONS,
   CURATED_GIFTING_SUBCATEGORIES,
   HER_SUBCATEGORIES,
   HIM_SUBCATEGORIES,
@@ -122,85 +122,79 @@ async function CategoryLoader({ slug }: { slug: string }) {
         <span className="text-foreground">{displayTitle}</span>
       </nav>
 
-      <div className="mb-5 grid items-center gap-5 rounded-2xl border border-border/80 bg-secondary/55 p-5 sm:p-6 md:grid-cols-12">
-        <div className="space-y-2 md:col-span-7">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <p className="eyebrow">{displayEyebrow}</p>
-            {isComingSoonPage && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-gold)]/60 bg-background px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-gold)] uppercase">
-                Upcoming Launch
-              </span>
+      {isComingSoonPage ? (
+        <div className="space-y-6">
+          <ComingSoonTeaser variant="page" />
+        </div>
+      ) : (
+        <>
+          <div className="mb-5 grid items-center gap-5 rounded-2xl border border-border/80 bg-secondary/55 p-5 sm:p-6 md:grid-cols-12">
+            <div className="space-y-2 md:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <p className="eyebrow">{displayEyebrow}</p>
+              </div>
+              <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
+                {displayTitle}
+              </h1>
+              {displayDesc && (
+                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {displayDesc}
+                </p>
+              )}
+            </div>
+            {displayImage && (
+              <div className="hidden overflow-hidden rounded-xl border border-border md:col-span-5 md:block">
+                {displayImage.startsWith("/") ? (
+                  <img
+                    src={displayImage}
+                    alt={displayTitle}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    {...imgAttrs(displayImage, "320px")}
+                    alt={displayTitle}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                )}
+              </div>
             )}
           </div>
-          <h1 className="font-display text-4xl font-medium text-foreground sm:text-5xl">
-            {displayTitle}
-          </h1>
-          {displayDesc && (
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {displayDesc}
-            </p>
+
+          {isHerSection && (
+            <SubcategoryGrid
+              items={HER_SUBCATEGORIES}
+              eyebrowPrefix="HER "
+              variant="compact"
+            />
           )}
-        </div>
-        {displayImage && (
-          <div className="hidden overflow-hidden rounded-xl border border-border md:col-span-5 md:block">
-            {displayImage.startsWith("/") ? (
-              <img
-                src={displayImage}
-                alt={displayTitle}
-                className="aspect-[16/9] w-full object-cover"
+
+          {isHimSection && (
+            <SubcategoryGrid
+              items={HIM_SUBCATEGORIES}
+              eyebrowPrefix="HIM "
+              activeSlug={key}
+              variant="compact"
+            />
+          )}
+
+          {isGiftingSection && (
+            <div className="mb-10">
+              <SubcategoryGrid
+                items={CURATED_GIFTING_SUBCATEGORIES}
+                eyebrowPrefix="Curated Gifting "
               />
-            ) : (
-              <img
-                {...imgAttrs(displayImage, "320px")}
-                alt={displayTitle}
-                className="aspect-[16/9] w-full object-cover"
-              />
-            )}
-          </div>
-        )}
-      </div>
+            </div>
+          )}
 
-      {isHerSection && (
-        <SubcategoryGrid
-          items={HER_SUBCATEGORIES}
-          eyebrowPrefix="HER "
-          variant="compact"
-        />
-      )}
-
-      {isHimSection && (
-        <SubcategoryGrid
-          items={HIM_SUBCATEGORIES}
-          eyebrowPrefix="HIM "
-          activeSlug={key}
-          variant="compact"
-        />
-      )}
-
-      {isGiftingSection && (
-        <div className="mb-10">
-          <SubcategoryGrid
-            items={CURATED_GIFTING_SUBCATEGORIES}
-            eyebrowPrefix="Curated Gifting "
+          <ShopView
+            initialProducts={products.length ? products : undefined}
+            initialCategories={categories.length ? categories : undefined}
+            initialCategoryId={category ? category.id : undefined}
+            activeVirtualSlug={virtual ? virtual.slug : undefined}
           />
-        </div>
+        </>
       )}
-
-      {isComingSoonPage && (
-        <div className="mb-10">
-          <SubcategoryGrid
-            items={COMING_SOON_COLLECTIONS}
-            eyebrowPrefix="Coming Soon "
-          />
-        </div>
-      )}
-
-      <ShopView
-        initialProducts={products.length ? products : undefined}
-        initialCategories={categories.length ? categories : undefined}
-        initialCategoryId={category ? category.id : undefined}
-        activeVirtualSlug={virtual ? virtual.slug : undefined}
-      />
     </div>
   );
 }

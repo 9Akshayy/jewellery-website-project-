@@ -4,6 +4,7 @@ import Link from "next/link";
 import { imgAttrs } from "../wix/media";
 import { isBlockedImageUrl } from "../lib/silver-utils";
 import type { ProductSummary } from "../wix/storefront/types";
+import WishlistButton from "./WishlistButton";
 import QuickAdd from "./storefront/QuickAdd";
 
 /**
@@ -60,6 +61,17 @@ export default function ProductCard({ product: p }: { product: ProductSummary })
               ))}
             </div>
           )}
+
+          <WishlistButton
+            variant="card"
+            product={{
+              id: p.id,
+              slug: p.slug,
+              name: p.name,
+              price: p.price,
+              imageUrl: hasImage ? p.imageUrl : "",
+            }}
+          />
         </div>
 
         <div className="mt-3.5 flex min-w-0 flex-1 flex-col gap-1 px-0.5">

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
+import ComingSoonTeaser from "../components/ComingSoonTeaser";
 import HeroBannerShowcase from "../components/HeroBannerShowcase";
 import ProductCard from "../components/ProductCard";
 import ShopByBondSlider from "../components/ShopByBondSlider";
 import SubcategoryGrid from "../components/SubcategoryGrid";
 import {
-  COMING_SOON_COLLECTIONS,
   HER_SUBCATEGORIES,
   HIM_SUBCATEGORIES,
   VIRTUAL_COLLECTIONS,
@@ -36,13 +36,13 @@ async function HomeLiveSections() {
     VIRTUAL_COLLECTIONS["coming-soon"].matchProducts(categories).then((l) => l.slice(0, 4)).catch(() => [] as ProductSummary[]),
   ]);
 
-  const silhouetteMedallions = [
+  const silhouetteMedallions: { name: string; href: string; imageUrl?: string }[] = [
     { name: "Earrings", href: "/category/earrings", imageUrl: "/sections/silver-her.jpg" },
     { name: "Chains", href: "/category/necklaces", imageUrl: "/sections/silver-hero-2.jpg" },
     { name: "Rings", href: "/category/rings", imageUrl: "/sections/silver-rings.jpg" },
     { name: "Bracelets", href: "/category/bracelets", imageUrl: "/sections/silver-gifts.jpg" },
     { name: "HIM", href: "/category/him", imageUrl: "/sections/silver-him.jpg" },
-    { name: "Coming Soon", href: "/category/coming-soon", imageUrl: "/sections/silver-coming-soon.jpg" },
+    { name: "Coming Soon", href: "/category/coming-soon" },
   ];
 
   return (
@@ -73,16 +73,25 @@ async function HomeLiveSections() {
                 className="group flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
               >
                 <div className="aspect-square w-full max-w-[138px] overflow-hidden rounded-full bg-secondary shadow-[0_14px_30px_-20px_rgba(18,32,48,0.28)] ring-2 ring-transparent transition-all duration-300 group-hover:ring-[var(--color-gold)]">
-                  <img
-                    src={cat.imageUrl}
-                    alt={`${cat.name} 925 sterling silver collection`}
-                    loading="lazy"
-                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-108 ${
-                      cat.name === "HIM" || cat.name === "Earrings" || cat.name === "Chains"
-                        ? "object-top"
-                        : "object-center"
-                    }`}
-                  />
+                  {cat.imageUrl ? (
+                    <img
+                      src={cat.imageUrl}
+                      alt={`${cat.name} 925 sterling silver collection`}
+                      loading="lazy"
+                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-108 ${
+                        cat.name === "HIM" || cat.name === "Earrings" || cat.name === "Chains"
+                          ? "object-top"
+                          : "object-center"
+                      }`}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-[linear-gradient(135deg,#ebe3da_0%,#f7f3ee_52%,#dfd6cc_100%)] p-2 text-center text-[#122030]">
+                      <span className="font-display text-2xl italic leading-none sm:text-3xl">?</span>
+                      <span className="mt-1 text-[8px] font-semibold tracking-[0.2em] uppercase text-[#475569]">
+                        Soon
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <span className="mt-3 font-display text-base font-medium text-foreground transition-colors group-hover:text-[var(--color-gold)] sm:text-lg">
                   {cat.name}
@@ -210,61 +219,13 @@ async function HomeLiveSections() {
       {/* 5. Shop by Bond — Horizontally Scrollable Pure Silver Gifting Slider */}
       <ShopByBondSlider />
 
-      {/* 6. Dedicated Coming Soon — Upcoming 925 Silver Products & Collections */}
-      <section aria-label="Coming Soon upcoming silver products" className="bg-[#0e1b2b] py-9 text-[#f8fafc] lg:py-11">
+      {/* 6. Creative "A little mystery." Coming Soon Teaser (No Product Photos) */}
+      <section aria-label="Coming Soon — A little mystery" className="bg-background py-9 lg:py-11">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6edf5]/15 px-3.5 py-1 text-[10.5px] font-bold tracking-[0.2em] text-[#cdd7e3] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#cdd7e3]" aria-hidden="true" />
-                Coming Soon · Upcoming Launches
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-medium sm:text-4xl lg:text-[2.75rem]">
-                Upcoming 925 Silver Capsules
-              </h2>
-              <p className="mt-1.5 max-w-xl text-sm text-[#c6d0dc] sm:text-base">
-                Preview our next small-batch releases — heavyweight curb links, sculptural mirror
-                hoops, and minimalist stacked bands arriving shortly.
-              </p>
-            </div>
-            <Link
-              href="/category/coming-soon"
-              className="rounded-full bg-[#e6edf5] px-6 py-2.5 text-[11.5px] font-bold tracking-[0.16em] text-[#0e1b2b] uppercase transition-colors hover:bg-white"
-            >
-              Preview All Upcoming →
-            </Link>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {COMING_SOON_COLLECTIONS.map((col) => (
-              <Link
-                key={col.name}
-                href={col.href}
-                className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-[#16293d] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
-                  <img
-                    src={col.imageUrl}
-                    alt={`${col.name} upcoming 925 sterling silver`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-[#0e1b2b]/88 px-3 py-1 text-[9.5px] font-bold tracking-[0.16em] text-[#d5e0ec] uppercase backdrop-blur-xs">
-                    Coming Soon
-                  </span>
-                </div>
-                <div className="p-5">
-                  <h3 className="font-display text-2xl font-medium text-[#f8fafc] group-hover:text-[#cdd7e3]">
-                    {col.name}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#c6d0dc]">{col.subtitle}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <ComingSoonTeaser variant="home" />
 
           {comingSoonProducts.length > 0 && (
-            <div className="mt-10 rounded-[2rem] bg-background p-6 text-foreground sm:p-8">
+            <div className="mt-8 rounded-[2rem] bg-secondary/45 p-6 text-foreground sm:p-8">
               <div className="mb-6 flex items-center justify-between gap-4">
                 <h3 className="font-display text-2xl font-medium text-foreground">
                   Featured Sterling Silver Pieces

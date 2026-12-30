@@ -7,6 +7,8 @@ import BrandLogo from "./BrandLogo";
 import HeaderSearchBar from "./HeaderSearchBar";
 import JewelryConciergeChat from "./JewelryConciergeChat";
 import SiteFooter from "./SiteFooter";
+import WishlistDrawer from "./WishlistDrawer";
+import WishlistHeaderButton from "./WishlistHeaderButton";
 import CartButton from "./storefront/CartButton";
 import CartDrawer from "./storefront/CartDrawer";
 
@@ -241,10 +243,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
             <DesktopNavWithActive />
           </Suspense>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="hidden md:block">
               <HeaderSearchBar />
             </div>
+            <WishlistHeaderButton />
             <CartButton />
           </div>
         </div>
@@ -337,6 +340,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       )}
 
       <JewelryConciergeChat />
+      <WishlistDrawer />
       <CartDrawer />
     </>
   );
