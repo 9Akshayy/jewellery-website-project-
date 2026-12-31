@@ -121,12 +121,13 @@ export default function JewelryConciergeChat() {
           href="https://wa.me/918931061111?text=Hi%20Niara%20Jewels%2C%20I%27d%20love%20to%20enquire%20about%20your%20925%20sterling%20silver%20jewellery."
           target="_blank"
           rel="noopener noreferrer"
+          title="Chat on WhatsApp (+91 8931061111)"
           aria-label="Chat with Niara Jewels on WhatsApp (+91 8931061111)"
-          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-2.5 text-white shadow-[0_14px_32px_-12px_rgba(37,211,102,0.65)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#1fb958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:px-4"
+          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_14px_30px_-10px_rgba(37,211,102,0.7)] ring-2 ring-white/90 transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-[#1fb958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:h-[52px] sm:w-[52px]"
         >
           <svg
-            width="20"
-            height="20"
+            width="26"
+            height="26"
             viewBox="0 0 24 24"
             fill="currentColor"
             aria-hidden="true"
@@ -134,9 +135,6 @@ export default function JewelryConciergeChat() {
           >
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2Zm5.8 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.02.9 2.17.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.56.34.07.12.07.7-.17 1.38Z" />
           </svg>
-          <span className="hidden text-[11.5px] font-bold tracking-[0.12em] uppercase sm:inline">
-            WhatsApp
-          </span>
         </a>
       )}
       {open && (
