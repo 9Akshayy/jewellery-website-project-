@@ -70,6 +70,11 @@ export default function SubcategoryGrid({
                   }`}
                 >
                   {sub.name}
+                  {sub.comingSoon && (
+                    <span className="ml-1.5 inline-block rounded-full bg-[#0e1b2b]/88 px-2 py-0.5 align-middle font-sans text-[8.5px] font-semibold tracking-[0.12em] text-[#e6edf5] uppercase">
+                      Soon
+                    </span>
+                  )}
                 </p>
                 <p
                   className={`truncate text-[10.5px] ${
@@ -92,7 +97,11 @@ export default function SubcategoryGrid({
         <Link
           key={sub.name}
           href={sub.href}
-          className="group relative flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
+          className={`group relative flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1 ${
+            items.length === 5 && idx === 4
+              ? "col-span-2 mx-auto w-[calc(50%-0.625rem)] sm:col-span-1 sm:mx-0 sm:w-auto"
+              : ""
+          }`}
         >
           <div className={`relative w-full overflow-hidden bg-secondary/70 ${getShapeClass(idx)}`}>
             <img
@@ -102,7 +111,7 @@ export default function SubcategoryGrid({
               className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
             />
             {sub.comingSoon && (
-              <span className="absolute top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#16362c]/90 px-3 py-1 text-[9.5px] font-semibold tracking-[0.14em] text-[#dfc07b] uppercase shadow-xs backdrop-blur-xs">
+              <span className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-[#0e1b2b]/88 px-3 py-1 text-[9.5px] font-semibold tracking-[0.14em] text-[#e6edf5] uppercase shadow-sm backdrop-blur-xs">
                 Coming Soon
               </span>
             )}

@@ -69,6 +69,7 @@ export const HER_SUBCATEGORIES: SubcategoryCardSpec[] = [
     href: "/category/mini-mangalsutras",
     subtitle: "Modern sterling silver heirloom links",
     imageUrl: "/sections/silver-coming-soon.jpg",
+    comingSoon: true,
   },
   {
     name: "Bracelets",
